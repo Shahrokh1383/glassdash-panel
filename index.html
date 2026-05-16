@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassDash - 3D Glassmorphism Dashboard</title>
+    
+    <!-- Bootstrap 5.2 CSS (Local) -->
+    <link rel="stylesheet" href="assets/bootstrap-pack/css/bootstrap.min.css">
+    
+    <!-- FontAwesome 7.2 Pro (Local) -->
+    <link rel="stylesheet" href="assets/FontAwesome/css/all.css">
+    
+    <!-- Chart.js (Local via node_modules) -->
+    <script src="node_modules/chart.js/dist/chart.umd.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">G</div>
+                    <span class="logo-text">GlassDash</span>
+                </div>
+                <button class="sidebar-close d-lg-none" id="sidebarClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">MAIN MENU</span>
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <a href="index.html" class="nav-link">
+                                <i class="fa-solid fa-grid-2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="analytics.html" class="nav-link">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>Analytics</span>
+                                <span class="badge-new">New</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="users.html" class="nav-link">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <span class="nav-label">ACCOUNT</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="login.html" class="nav-link">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">TM</div>
+                    <div class="user-info">
+                        <span class="user-name">TemplateMo</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-header">
+                        <h1 class="page-title">Dashboard Overview</h1>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search anything...">
+                    </div>
+                    
+                    <div class="header-actions">
+                        <button class="action-btn">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <button class="action-btn" id="themeToggle">
+                            <i class="fa-solid fa-sun"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- KPI Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="glass-card stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">TOTAL REVENUE</span>
+                                <div class="stat-icon emerald">
+                                    <i class="fa-solid fa-dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">$84,254</div>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+12.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="glass-card stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">ACTIVE USERS</span>
+                                <div class="stat-icon gold">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">24,521</div>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+8.2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="glass-card stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">TOTAL ORDERS</span>
+                                <div class="stat-icon coral">
+                                    <i class="fa-solid fa-cart-shopping"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">8,461</div>
+                            <div class="stat-change negative">
+                                <i class="fa-solid fa-arrow-trend-down"></i>
+                                <span>-3.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="glass-card stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">CONVERSION RATE</span>
+                                <div class="stat-icon success">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">3.24%</div>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                <span>+2.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12 col-lg-8">
+                        <div class="glass-card chart-card">
+                            <div class="card-header-custom">
+                                <div>
+                                    <h3 class="card-title">Revenue Analytics</h3>
+                                    <p class="card-subtitle">Monthly revenue overview</p>
+                                </div>
+                                <div class="chart-tabs">
+                                    <button class="tab-btn active">Monthly</button>
+                                    <button class="tab-btn">Weekly</button>
+                                    <button class="tab-btn">Daily</button>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper dashboard-chart-wrapper">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-12 col-lg-4">
+                        <div class="glass-card activity-card">
+                            <div class="card-header-custom">
+                                <div>
+                                    <h3 class="card-title">Recent Activity</h3>
+                                    <p class="card-subtitle">Latest transactions</p>
+                                </div>
+                            </div>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-avatar emerald">JD</div>
+                                    <div class="activity-content">
+                                        <p class="activity-text"><strong>John Doe</strong> purchased Premium Plan</p>
+                                        <span class="activity-time">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar gold">AS</div>
+                                    <div class="activity-content">
+                                        <p class="activity-text"><strong>Anna Smith</strong> submitted a support ticket</p>
+                                        <span class="activity-time">15 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar coral">MJ</div>
+                                    <div class="activity-content">
+                                        <p class="activity-text"><strong>Mike Johnson</strong> upgraded subscription</p>
+                                        <span class="activity-time">1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12">
+                        <div class="glass-card table-card">
+                            <div class="card-header-custom">
+                                <div>
+                                    <h3 class="card-title">Recent Transactions</h3>
+                                    <p class="card-subtitle">Latest orders and payments</p>
+                                </div>
+                                <div class="table-actions">
+                                    <button class="btn-glass">View All</button>
+                                    <button class="btn-glass">Export</button>
+                                </div>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>CUSTOMER</th>
+                                            <th>PRODUCT</th>
+                                            <th>DATE</th>
+                                            <th>STATUS</th>
+                                            <th>AMOUNT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="customer-cell">
+                                                    <div class="customer-avatar emerald">JD</div>
+                                                    <div>
+                                                        <div class="customer-name">John Doe</div>
+                                                        <div class="customer-email">john@example.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Premium Plan</td>
+                                            <td>Jan 15, 2025</td>
+                                            <td><span class="status-badge completed">Completed</span></td>
+                                            <td class="amount">$299.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="customer-cell">
+                                                    <div class="customer-avatar gold">AS</div>
+                                                    <div>
+                                                        <div class="customer-name">Anna Smith</div>
+                                                        <div class="customer-email">anna@example.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Enterprise License</td>
+                                            <td>Jan 14, 2025</td>
+                                            <td><span class="status-badge processing">Processing</span></td>
+                                            <td class="amount">$1,499.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="customer-cell">
+                                                    <div class="customer-avatar emerald">MJ</div>
+                                                    <div>
+                                                        <div class="customer-name">Mike Johnson</div>
+                                                        <div class="customer-email">mike@example.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Team Bundle</td>
+                                            <td>Jan 13, 2025</td>
+                                            <td><span class="status-badge completed">Completed</span></td>
+                                            <td class="amount">$599.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="customer-cell">
+                                                    <div class="customer-avatar coral">EW</div>
+                                                    <div>
+                                                        <div class="customer-name">Emily White</div>
+                                                        <div class="customer-email">emily@example.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Starter Plan</td>
+                                            <td>Jan 12, 2025</td>
+                                            <td><span class="status-badge pending">Pending</span></td>
+                                            <td class="amount">$49.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="customer-cell">
+                                                    <div class="customer-avatar slate">RB</div>
+                                                    <div>
+                                                        <div class="customer-name">Robert Brown</div>
+                                                        <div class="customer-email">robert@example.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>Pro Annual</td>
+                                            <td>Jan 11, 2025</td>
+                                            <td><span class="status-badge completed">Completed</span></td>
+                                            <td class="amount">$199.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Users Section (replaces Calendar, Donut, Progress) -->
+                <div class="row g-4">
+                    <div class="col-12 col-lg-5">
+                        <div class="glass-card new-users-card">
+                            <div class="card-header-custom">
+                                <div>
+                                    <h3 class="card-title">New Users</h3>
+                                    <p class="card-subtitle">Recently registered users</p>
+                                </div>
+                                <a href="users.html" class="btn-glass btn-sm">View All</a>
+                            </div>
+                            <div class="new-users-list">
+                                <div class="new-user-item">
+                                    <div class="user-avatar emerald">JD</div>
+                                    <div class="user-details">
+                                        <span class="user-name">John Doe</span>
+                                        <span class="user-email">john@example.com</span>
+                                    </div>
+                                    <span class="user-date">2 hours ago</span>
+                                </div>
+                                <div class="new-user-item">
+                                    <div class="user-avatar gold">AS</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Anna Smith</span>
+                                        <span class="user-email">anna@example.com</span>
+                                    </div>
+                                    <span class="user-date">5 hours ago</span>
+                                </div>
+                                <div class="new-user-item">
+                                    <div class="user-avatar coral">MJ</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Mike Johnson</span>
+                                        <span class="user-email">mike@example.com</span>
+                                    </div>
+                                    <span class="user-date">1 day ago</span>
+                                </div>
+                                <div class="new-user-item">
+                                    <div class="user-avatar slate">RB</div>
+                                    <div class="user-details">
+                                        <span class="user-name">Robert Brown</span>
+                                        <span class="user-email">robert@example.com</span>
+                                    </div>
+                                    <span class="user-date">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="dashboard-footer">
+                    <p>Copyright © 2026 Your Company. Designed by <a href="#">Shahrokh1383</a></p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/bootstrap-pack/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/FontAwesome/js/all.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

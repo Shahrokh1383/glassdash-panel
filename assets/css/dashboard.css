@@ -1,0 +1,115 @@
+/* ============================================
+   GlassDash - Dashboard Specific Styles
+   Cleaned version: Removed Calendar, Donut, Progress
+   Added New Users section
+   ============================================ */
+
+/* ---------- Chart Wrapper Height ---------- */
+.dashboard-chart-wrapper {
+    height: 350px;
+}
+
+/* Activity Card */
+.activity-card { height: 100%; overflow: hidden; }
+.activity-list { display: flex; flex-direction: column; gap: 16px; max-height: 400px; overflow-y: auto; }
+.activity-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px; background: var(--glass-bg); border-radius: 12px; border: 1px solid var(--glass-border); transition: all var(--transition-fast); }
+.activity-item:hover { background: var(--glass-hover); transform: translateX(5px); }
+.activity-avatar { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: white; flex-shrink: 0; }
+.activity-avatar.emerald { background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); }
+.activity-avatar.gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+.activity-avatar.coral { background: linear-gradient(135deg, var(--coral), #ff9a85); }
+.activity-content { flex: 1; min-width: 0; }
+.activity-text { font-size: 14px; color: var(--text-secondary); margin: 0 0 4px 0; line-height: 1.4; word-break: break-word; }
+.activity-text strong { color: var(--text-primary); font-weight: 600; }
+.activity-time { font-size: 12px; color: var(--text-muted); }
+
+/* Table Card */
+.table-card { overflow: hidden; }
+.table-actions { display: flex; gap: 12px; }
+
+/* ---------- New Users Card ---------- */
+.new-users-card { height: 100%; }
+.new-users-list { display: flex; flex-direction: column; gap: 12px; }
+.new-user-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: var(--glass-bg);
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    transition: all var(--transition-fast);
+}
+.new-user-item:hover {
+    background: var(--glass-hover);
+    transform: translateX(4px);
+}
+.new-user-item .user-avatar {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 14px; color: white;
+    flex-shrink: 0;
+}
+.new-user-item .user-avatar.emerald { background: linear-gradient(135deg, var(--emerald), var(--emerald-light)); }
+.new-user-item .user-avatar.gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+.new-user-item .user-avatar.coral { background: linear-gradient(135deg, var(--coral), #ff9a85); }
+.new-user-item .user-avatar.slate { background: linear-gradient(135deg, var(--slate), #8b9db5); }
+.new-user-item .user-details { flex: 1; min-width: 0; }
+.new-user-item .user-details .user-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+.new-user-item .user-details .user-email {
+    font-size: 12px;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+.new-user-item .user-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .activity-item { padding: 12px; gap: 12px; }
+    .activity-avatar { width: 38px; height: 38px; font-size: 13px; }
+    .dashboard-chart-wrapper { height: 300px; }
+    .new-user-item .user-avatar { width: 36px; height: 36px; font-size: 13px; }
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-chart-wrapper { height: 280px; }
+    .activity-list { max-height: 350px; }
+    .activity-text { font-size: 13px; }
+    .table-actions { flex-direction: column; width: 100%; }
+    .btn-glass { width: 100%; text-align: center; }
+    .dashboard-content .row { --bs-gutter-x: 0.75rem; }
+    .dashboard-content .mb-4 { margin-bottom: 1rem !important; }
+}
+
+@media (max-width: 575.98px) {
+    .dashboard-chart-wrapper { height: 240px; }
+    .activity-item { flex-direction: column; align-items: flex-start; }
+    .activity-avatar { width: 36px; height: 36px; }
+    .stat-header { flex-wrap: wrap; gap: 8px; }
+    .stat-icon { margin-left: 0; }
+    .dashboard-content .row { --bs-gutter-x: 0.5rem; }
+    .new-user-item { flex-wrap: wrap; }
+    .new-user-item .user-date { margin-left: auto; }
+}
+
+@media (max-width: 480px) {
+    .dashboard-chart-wrapper { height: 200px; }
+    .activity-item { padding: 10px; gap: 10px; }
+    .activity-avatar { width: 32px; height: 32px; font-size: 12px; }
+    .activity-text { font-size: 12px; }
+    .chart-wrapper { max-height: 220px; overflow: hidden; }
+    .dashboard-footer { margin-top: 24px; padding-top: 16px; font-size: 12px; }
+    .dashboard-content .row { --bs-gutter-x: 0.4rem; }
+    .new-user-item { padding: 10px; gap: 10px; }
+}

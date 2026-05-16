@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fa" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - GlassDash Dashboard</title>
+    
+    <!-- Bootstrap 5.2 CSS (Local) -->
+    <link rel="stylesheet" href="assets/bootstrap-pack/css/bootstrap.min.css">
+    
+    <!-- FontAwesome 7.2 Pro (Local) -->
+    <link rel="stylesheet" href="assets/FontAwesome/css/all.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">G</div>
+                    <span class="logo-text">GlassDash</span>
+                </div>
+                <button class="sidebar-close d-lg-none" id="sidebarClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">MAIN MENU</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="fa-solid fa-grid-2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="analytics.html" class="nav-link">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>Analytics</span>
+                                <span class="badge-new">New</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="users.html" class="nav-link">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Users</span>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="settings.html" class="nav-link">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">ACCOUNT</span>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Logout</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">TM</div>
+                    <div class="user-info">
+                        <span class="user-name">TemplateMo</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="page-header">
+                        <h1 class="page-title">Settings</h1>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="action-btn">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <button class="action-btn" id="themeToggle">
+                            <i class="fa-solid fa-sun"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <div class="dashboard-content">
+                <div class="row g-4">
+                    <!-- Settings Navigation -->
+                    <div class="col-12 col-lg-3">
+                        <div class="glass-card settings-nav-card">
+                            <nav class="settings-nav">
+                                <button class="settings-nav-item active" data-tab="profile">
+                                    <i class="fa-solid fa-user"></i>
+                                    <span>Profile</span>
+                                </button>
+                                <button class="settings-nav-item" data-tab="security">
+                                    <i class="fa-solid fa-shield-keyhole"></i>
+                                    <span>Security</span>
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Settings Content Area -->
+                    <div class="col-12 col-lg-9">
+                        <!-- Profile Tab -->
+                        <div class="settings-tab-content active" id="profile-tab">
+                            <div class="glass-card settings-content-card">
+                                <!-- Profile Header -->
+                                <div class="profile-header">
+                                    <div class="profile-avatar-wrapper">
+                                        <div class="profile-avatar">TM</div>
+                                        <button class="avatar-edit-btn">
+                                            <i class="fa-solid fa-pencil"></i>
+                                        </button>
+                                    </div>
+                                    <div class="profile-info">
+                                        <h3 class="profile-name">TemplateMo</h3>
+                                        <p class="profile-meta">admin@templatemo.com • Administrator</p>
+                                    </div>
+                                </div>
+
+                                <!-- Profile Information Form -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Profile Information</h4>
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>First Name</label>
+                                                <input type="text" class="form-control-glass" value="Template" id="firstName">
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>Last Name</label>
+                                                <input type="text" class="form-control-glass" value="Mo" id="lastName">
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>Email Address</label>
+                                                <input type="email" class="form-control-glass" value="admin@templatemo.com" id="email">
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>Phone Number</label>
+                                                <input type="tel" class="form-control-glass" value="+1 (555) 123-4567" id="phone">
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group">
+                                                <label>Bio</label>
+                                                <textarea class="form-control-glass" rows="3" id="bio">Dashboard template creator and web design enthusiast. Building beautiful interfaces for modern applications.</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Preferences -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Preferences</h4>
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <span class="preference-label">Language</span>
+                                            <span class="preference-desc">Select your preferred language</span>
+                                        </div>
+                                        <select class="form-control-glass preference-select" id="language">
+                                            <option value="en">English (US)</option>
+                                            <option value="es">Spanish</option>
+                                            <option value="fr">French</option>
+                                            <option value="de">German</option>
+                                        </select>
+                                    </div>
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <span class="preference-label">Timezone</span>
+                                            <span class="preference-desc">Set your local timezone</span>
+                                        </div>
+                                        <select class="form-control-glass preference-select" id="timezone">
+                                            <option value="pacific">UTC -08:00 (Pacific)</option>
+                                            <option value="eastern">UTC -05:00 (Eastern)</option>
+                                            <option value="gmt">UTC +00:00 (GMT)</option>
+                                            <option value="cet">UTC +01:00 (CET)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="settings-actions">
+                                    <button class="btn-glass btn-primary" id="saveProfile">Save Changes</button>
+                                    <button class="btn-glass" id="cancelProfile">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="settings-tab-content" id="security-tab">
+                            <div class="glass-card settings-content-card">
+                                <!-- Change Password -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Change Password</h4>
+                                    <div class="form-group">
+                                        <label>Current Password</label>
+                                        <div class="password-input-wrapper">
+                                            <input type="password" class="form-control-glass" placeholder="Enter current password" id="currentPassword">
+                                            <button class="password-toggle" type="button">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>New Password</label>
+                                                <div class="password-input-wrapper">
+                                                    <input type="password" class="form-control-glass" placeholder="Enter new password" id="newPassword">
+                                                    <button class="password-toggle" type="button">
+                                                        <i class="fa-solid fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <div class="form-group">
+                                                <label>Confirm New Password</label>
+                                                <div class="password-input-wrapper">
+                                                    <input type="password" class="form-control-glass" placeholder="Confirm new password" id="confirmPassword">
+                                                    <button class="password-toggle" type="button">
+                                                        <i class="fa-solid fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Two-Factor Authentication (simplified) -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Two-Factor Authentication</h4>
+                                    <div class="toggle-item">
+                                        <div class="toggle-info">
+                                            <span class="toggle-label">Enable 2FA</span>
+                                            <span class="toggle-desc">Add an extra layer of security to your account</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="enable2FA">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Active Sessions -->
+                                <div class="settings-section">
+                                    <h4 class="settings-section-title">Active Sessions</h4>
+                                    <div class="session-list">
+                                        <div class="session-item current">
+                                            <div class="session-info">
+                                                <div class="session-icon">
+                                                    <i class="fa-solid fa-laptop"></i>
+                                                </div>
+                                                <div class="session-details">
+                                                    <span class="session-name">Chrome on MacOS</span>
+                                                    <span class="session-meta">San Francisco, CA • Current session</span>
+                                                </div>
+                                            </div>
+                                            <span class="session-status active">Active</span>
+                                        </div>
+                                        <div class="session-item">
+                                            <div class="session-info">
+                                                <div class="session-icon">
+                                                    <i class="fa-solid fa-mobile-screen"></i>
+                                                </div>
+                                                <div class="session-details">
+                                                    <span class="session-name">Safari on iPhone</span>
+                                                    <span class="session-meta">San Francisco, CA • 2 hours ago</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-revoke">Revoke</button>
+                                        </div>
+                                        <div class="session-item">
+                                            <div class="session-info">
+                                                <div class="session-icon">
+                                                    <i class="fa-solid fa-laptop"></i>
+                                                </div>
+                                                <div class="session-details">
+                                                    <span class="session-name">Firefox on Windows</span>
+                                                    <span class="session-meta">New York, NY • 3 days ago</span>
+                                                </div>
+                                            </div>
+                                            <button class="btn-revoke">Revoke</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="settings-actions">
+                                    <button class="btn-glass btn-primary" id="updatePassword">Update Password</button>
+                                    <button class="btn-glass" id="cancelSecurity">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="dashboard-footer">
+                    <p>Copyright © 2026 Your Company. Designed by <a href="#">Shahrokh1383</a></p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap 5.2 JS (Local) -->
+    <script src="assets/bootstrap-pack/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/FontAwesome/js/all.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/settings.js"></script>
+</body>
+</html>
