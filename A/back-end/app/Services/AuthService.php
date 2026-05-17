@@ -35,7 +35,7 @@ class AuthService
         }
 
         if ($user->role === UserRole::User->value) {
-            throw new AuthenticationException('Admin only. Users are not allowe.');
+            throw new AuthenticationException('Admin only. Users are not allowed.');
         }
 
         $user->update(['last_active_at'=>now()]);

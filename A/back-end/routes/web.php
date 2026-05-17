@@ -31,8 +31,6 @@ Route::match(['get', 'post'], '/oauth/mock/{provider}/callback', function (Reque
     if (! $code || ! cache()->has("oauth_mock_{$code}")) {
         abort(400, 'Invalid authorization code.');
     }
-    // Clear the code
-    cache()->forget("oauth_mock_{$code}");
 
     // Build redirect URL to our API with code & state (if needed)
     $separator = str_contains($redirectUri, '?') ? '&' : '?';
