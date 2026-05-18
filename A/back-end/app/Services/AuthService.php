@@ -2,8 +2,9 @@
 
 namespace App\Services;
 
-use App\Models\User;
+use App\Enums\ActivityLogType;
 use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -11,6 +12,8 @@ use Illuminate\Support\Str;
 
 class AuthService
 {
+    public function __construct(private ActivityLogService $activityLogService) {}
+
     public function register(array $data): array
     {
         $user = User::create([
@@ -20,6 +23,8 @@ class AuthService
             'role'     => UserRole::User->value,
             'email_verified_at' => now(),
         ]);
+
+        // Registration log is handled by UserObserver::created – no need to duplicate.
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
@@ -38,7 +43,7 @@ class AuthService
             throw new AuthenticationException('Admin only. Users are not allowed.');
         }
 
-        $user->update(['last_active_at'=>now()]);
+        $user->update(['last_active_at' => now()]);
 
         $token = $user->createToken(
             'auth_token',
@@ -46,31 +51,44 @@ class AuthService
             $remember ? now()->addDays(30) : null
         )->plainTextToken;
 
-        return ['user' => $user, 'token' => $token];
+        // Log successful login
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::USER_LOGGED_IN,
+            "User \"{$user->name}\" logged in."
+        );
 
+        return ['user' => $user, 'token' => $token];
     }
 
     public function logout(User $user): void
     {
         $user->currentAccessToken()->delete();
+
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::USER_LOGGED_OUT,
+            "User \"{$user->name}\" logged out."
+        );
     }
 
-    /**
-    * Generate a password reset token and return the reset link (mock email).
-    */
     public function sendResetLink(string $email): string
     {
         $user = User::where('email', $email)->first();
 
         if (! $user) {
-            // Return a generic message to avoid user enumeration
             return 'If that email exists, a reset link has been sent.';
         }
 
-        // Create token using Laravel's password broker
         $token = Password::createToken($user);
 
-        // In a real app you'd send an email. For demo we return the link directly.
+        // Log the reset request
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::PASSWORD_RESET_REQUESTED,
+            "Password reset requested for \"{$user->name}\"."
+        );
+
         $resetUrl = url("/api/auth/reset-password?token={$token}&email={$email}");
 
         return $resetUrl;
@@ -78,6 +96,8 @@ class AuthService
 
     public function resetPassword(string $email, string $token, string $newPassword): string
     {
+        $user = User::where('email', $email)->first();
+
         $status = Password::reset(
             ['email' => $email, 'password' => $newPassword, 'password_confirmation' => $newPassword, 'token' => $token],
             function ($user, $password) {
@@ -88,6 +108,14 @@ class AuthService
         if ($status !== Password::PASSWORD_RESET) {
             throw new \RuntimeException(__($status));
         }
+
+        // Log successful reset (user object is available inside closure, but we can re-fetch or rely on $user)
+        // To be safe, we can pass the $user we already have.
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::PASSWORD_RESET,
+            "Password reset completed for \"{$user->name}\"."
+        );
 
         return 'Password has been reset successfully.';
     }
@@ -105,6 +133,7 @@ class AuthService
                 'email_verified_at' => now(),
                 'avatar'   => $socialUser->getAvatar(),
             ]);
+            // User creation logged by UserObserver::created
         }
 
         if ($user->role === UserRole::User->value) {
@@ -113,6 +142,13 @@ class AuthService
 
         $user->update(['last_active_at' => now()]);
         $token = $user->createToken('auth_token')->plainTextToken;
+
+        // Log the social login
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::USER_LOGGED_IN,
+            "User \"{$user->name}\" logged in via {$provider}."
+        );
 
         return ['user' => $user, 'token' => $token];
     }

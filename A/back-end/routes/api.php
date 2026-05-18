@@ -18,4 +18,5 @@ Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index']);
+    Route::post('/auth/logout', \App\Http\Controllers\Auth\LogoutController::class);
 });

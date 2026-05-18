@@ -27,6 +27,7 @@ app\Http\Controllers\DashboardController.php
 app\Http\Controllers\Auth
 app\Http\Controllers\Auth\ForgotPasswordController.php
 app\Http\Controllers\Auth\LoginController.php
+app\Http\Controllers\Auth\LogoutController.php
 app\Http\Controllers\Auth\RegisterController.php
 app\Http\Controllers\Auth\ResetPasswordController.php
 app\Http\Controllers\Auth\SocialAuthController.php

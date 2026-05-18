@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create default users (as documented)
-        /*
+
         User::factory()->create([
             'name'  => 'Admin',
             'email' => 'admin@example.com',
@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'user@example.com',
             'role'  => UserRole::User->value,
         ]);
-        */
+
         // Seed the rest of the users with the customized distribution
         $this->call(UserSeeder::class);
         $this->call(ProductSeeder::class);
