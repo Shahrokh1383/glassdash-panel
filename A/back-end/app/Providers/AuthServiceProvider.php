@@ -9,30 +9,31 @@ use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
-    protected $policies = [
-        // Register model policies here if needed
-    ];
+    protected $policies = [];
 
     public function boot(): void
     {
-        // Dashboard widgets
-        Gate::define('view-revenue', fn (User $u) => $u->role === UserRole::Administrator);
-        Gate::define('view-transactions', fn (User $u) => $u->role === UserRole::Administrator);
-        Gate::define('view-active-users', fn (User $u) => in_array($u->role, [
-            UserRole::Administrator, UserRole::Editor, UserRole::Moderator
-        ]));
-        Gate::define('view-total-orders', fn (User $u) => in_array($u->role, [
-            UserRole::Administrator, UserRole::Editor, UserRole::Moderator
-        ]));
-        Gate::define('view-conversion-rate', fn (User $u) => in_array($u->role, [
-            UserRole::Administrator, UserRole::Editor, UserRole::Moderator
-        ]));
-        Gate::define('view-revenue-chart', fn (User $u) => $u->role === UserRole::Administrator);
-        Gate::define('view-recent-activity', fn (User $u) => in_array($u->role, [
-            UserRole::Administrator, UserRole::Editor, UserRole::Moderator
-        ]));
-        Gate::define('view-new-users', fn (User $u) => in_array($u->role, [
-            UserRole::Administrator, UserRole::Editor, UserRole::Moderator
-        ]));
+        // Safe role getter – returns the string value regardless of cast
+        $roleOf = fn (User $u): string =>
+            $u->role instanceof UserRole ? $u->role->value : (string) $u->role;
+
+        Gate::define('view-revenue', fn (User $u) => $roleOf($u) === 'Administrator');
+        Gate::define('view-transactions', fn (User $u) => $roleOf($u) === 'Administrator');
+        Gate::define('view-revenue-chart', fn (User $u) => $roleOf($u) === 'Administrator');
+
+        Gate::define('view-active-users', fn (User $u) =>
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
+
+        Gate::define('view-total-orders', fn (User $u) =>
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
+
+        Gate::define('view-conversion-rate', fn (User $u) =>
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
+
+        Gate::define('view-recent-activity', fn (User $u) =>
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
+
+        Gate::define('view-new-users', fn (User $u) =>
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
     }
 }
