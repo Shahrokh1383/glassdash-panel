@@ -2,35 +2,31 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
+        // Create default users (as documented)
         User::factory()->create([
-            'name' => 'Admin',
+            'name'  => 'Admin',
             'email' => 'admin@example.com',
-            'password' => 'password',
-            'role' => 'Administrator',
-            'email_verified_at' => now(),
+            'role'  => UserRole::Administrator->value,
         ]);
 
         User::factory()->create([
-            'name' => 'Editor',
-            'email' => 'editor@example.com',
-            'password' => 'password',
-            'role' => 'Editor',
-            'email_verified_at' => now(),
-        ]);
-
-        User::factory()->create([
-            'name' => 'User',
+            'name'  => 'User',
             'email' => 'user@example.com',
-            'password' => 'password',
-            'role' => 'User',
-            'email_verified_at' => now(),
+            'role'  => UserRole::User->value,
         ]);
+
+        // Seed the rest of the users with the customized distribution
+        $this->call(UserSeeder::class);
     }
 }
