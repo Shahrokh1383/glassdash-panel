@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Order;
+use App\Models\ActivityLog;
+use App\Models\PageView;
+
 
 class User extends Authenticatable
 {
@@ -64,5 +68,21 @@ class User extends Authenticatable
         }
 
         return $this->last_active_at->diffInMinutes(now()) < 5 ? 'online' : 'offline';
+    }
+
+    // Relationships
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
+    public function pageViews()
+    {
+        return $this->hasMany(PageView::class);
     }
 }

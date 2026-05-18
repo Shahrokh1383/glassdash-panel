@@ -28,5 +28,9 @@ class DatabaseSeeder extends Seeder
 
         // Seed the rest of the users with the customized distribution
         $this->call(UserSeeder::class);
+        $this->call(ProductSeeder::class);
+        $this->call(OrderSeeder::class);
+        $this->call(ActivityLogSeeder::class);
+        $this->call(PageViewSeeder::class);
     }
 }
