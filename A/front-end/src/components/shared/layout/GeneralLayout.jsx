@@ -3,8 +3,11 @@ import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import TopHeader from "./TopHeader";
 import BackgroundOrbs from "../effects/BackgroundOrbs";
+import { useAdminTracking } from "../../../hooks/tracking/useAdminTracking";
 
 const GeneralLayout = () => {
+  useAdminTracking() // enables automatic tracking for all admin pages
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const toggleSidebar = useCallback(() => setSidebarOpen((prev) => !prev), []);
