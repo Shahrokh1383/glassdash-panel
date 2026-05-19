@@ -12,4 +12,5 @@ class ActivityLogType
     public const PASSWORD_RESET         = 'password_reset';
     public const PROFILE_UPDATED        = 'profile_updated';
     public const ORDER_CREATED          = 'order_created';
+    public const ADMIN_PAGE_VISITED = 'admin_page_visited';
 }
