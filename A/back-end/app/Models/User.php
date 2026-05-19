@@ -28,8 +28,6 @@ class User extends Authenticatable
         'email_verified_at',
         'phone',
         'bio',
-        'language',
-        'timezone',
         'avatar',
         'last_active_at',
     ];

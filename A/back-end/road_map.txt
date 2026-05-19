@@ -19,6 +19,7 @@ app
 app\road.py
 app\road_map.txt
 app\Enums
+app\Enums\ActivityLogType.php
 app\Enums\UserRole.php
 app\Http
 app\Http\Controllers
@@ -49,10 +50,14 @@ app\Models\Order.php
 app\Models\PageView.php
 app\Models\Product.php
 app\Models\User.php
+app\Observers
+app\Observers\OrderActivityObserver.php
+app\Observers\UserActivityObserver.php
 app\Providers
 app\Providers\AppServiceProvider.php
 app\Providers\AuthServiceProvider.php
 app\Services
+app\Services\ActivityLogService.php
 app\Services\AuthService.php
 app\Services\DashboardService.php
 bootstrap
@@ -140,6 +145,7 @@ storage\framework\testing
 storage\framework\testing\.gitignore
 storage\framework\views
 storage\framework\views\.gitignore
+storage\framework\views\753697b24ec238e2377f18e3eb6f5a50.php
 storage\logs
 storage\logs\.gitignore
 storage\logs\laravel.log

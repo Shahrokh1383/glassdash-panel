@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string('role', 20)->default('user'); // Administrator, Editor, Moderator, User
             $table->string('phone', 30)->nullable();
             $table->text('bio')->nullable();
-            $table->string('language', 10)->default('en');
-            $table->string('timezone', 50)->default('UTC');
             $table->string('avatar')->nullable();
             $table->timestamp('last_active_at')->nullable();
             $table->rememberToken();
