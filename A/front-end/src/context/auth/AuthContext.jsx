@@ -60,6 +60,20 @@ export function AuthProvider({ children }) {
     [handleAuthSuccess, showToast]
   );
 
+  const logout = useCallback(async () => {
+    try {
+      await authService.logout();
+      showToast("success", "Logged out", "You have been logged out successfully.");
+    } catch (err) {
+      showToast("error", "Error", "Could not log out on server, but you have been logged out locally.");
+    } finally {
+      localStorage.removeItem("auth_token");
+      localStorage.removeItem("auth_user");
+      setUser(null);
+      navigate("/login", { replace: true });
+    }
+  }, [navigate, showToast]);
+
   const register = useCallback(
     async (formData) => {
       setLoading(true);
@@ -165,13 +179,6 @@ export function AuthProvider({ children }) {
     },
     [showToast, navigate]
   );
-
-  const logout = useCallback(() => {
-    localStorage.removeItem("auth_token");
-    localStorage.removeItem("auth_user");
-    setUser(null);
-    navigate("/login");
-  }, [navigate]);
 
   return (
     <AuthContext.Provider

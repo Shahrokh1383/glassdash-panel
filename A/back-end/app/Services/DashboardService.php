@@ -93,18 +93,20 @@ class DashboardService
 
     private function getRecentTransactions(): array
     {
-        return Order::with('user:id,name')
-                    ->latest()
-                    ->take(5)
-                    ->get()
-                    ->map(fn ($order) => [
-                        'id' => $order->id,
-                        'user' => $order->user ? $order->user->name : 'N/A',
-                        'amount' => (float) $order->amount,
-                        'status' => $order->status,
-                        'created_at' => $order->created_at->toISOString(),
-                    ])
-                    ->toArray();
+        return Order::with('user:id,name,email', 'product:id,name')   // eager load product
+            ->latest()
+            ->take(5)
+            ->get()
+            ->map(fn ($order) => [
+                'id'         => $order->id,
+                'user'       => $order->user?->name ?? 'N/A',
+                'user_email' => $order->user?->email,
+                'product'    => $order->product?->name ?? 'N/A',
+                'amount'     => (float) $order->amount,
+                'status'     => $order->status,
+                'created_at' => $order->created_at->toISOString(),
+            ])
+            ->toArray();
     }
 
     private function getNewUsers(): array

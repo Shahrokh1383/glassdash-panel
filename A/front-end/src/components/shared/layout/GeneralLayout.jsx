@@ -1,0 +1,35 @@
+import React, { useState, useCallback } from "react";
+import { Outlet } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import TopHeader from "./TopHeader";
+import BackgroundOrbs from "../effects/BackgroundOrbs";
+
+const GeneralLayout = () => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const toggleSidebar = useCallback(() => setSidebarOpen((prev) => !prev), []);
+  const closeSidebar = useCallback(() => setSidebarOpen(false), []);
+
+  return (
+    <>
+      <BackgroundOrbs />
+      <div className="dashboard-wrapper">
+        <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
+        <main className="main-content">
+          <TopHeader onMenuToggle={toggleSidebar} />
+          <div className="dashboard-content">
+            <Outlet />
+            <footer className="dashboard-footer">
+              <p>
+                Copyright © 2026 Your Company. Designed by{" "}
+                <a href="#">Shahrokh1383</a>
+              </p>
+            </footer>
+          </div>
+        </main>
+      </div>
+    </>
+  );
+};
+
+export default GeneralLayout;

@@ -39,7 +39,12 @@ class AuthService
             throw new AuthenticationException('Invalid credentials.');
         }
 
-        if ($user->role === UserRole::User->value) {
+        if ($user->role === UserRole::User) {
+            $this->activityLogService->log(
+                ActivityLogType::USER_LOGIN_FAILED,
+                "Login attempt failed for user \"{$user->name}\" – role 'User' not allowed.",
+                $user
+            );
             throw new AuthenticationException('Admin only. Users are not allowed.');
         }
 
@@ -136,7 +141,12 @@ class AuthService
             // User creation logged by UserObserver::created
         }
 
-        if ($user->role === UserRole::User->value) {
+        if ($user->role === UserRole::User) {
+            $this->activityLogService->log(
+                ActivityLogType::USER_LOGIN_FAILED,
+                "Social login attempt failed for user \"{$user->name}\" via {$provider} – role 'User' not allowed.",
+                $user
+            );
             throw new AuthenticationException('Social users with role User cannot access admin panel.');
         }
 

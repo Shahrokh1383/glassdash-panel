@@ -17,6 +17,10 @@ export const authService = {
     return api.post("/auth/reset-password", data);
   },
 
+  logout() {
+    return api.post("/auth/logout");
+  },
+
   getSocialRedirect(provider) {
     return api.get(`/auth/${provider}/redirect`);
   },
