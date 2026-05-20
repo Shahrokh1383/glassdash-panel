@@ -1,14 +1,19 @@
 // src/routes/AppRoutes.jsx
-
 import { Routes, Route, Navigate } from "react-router-dom";
 import GeneralLayout from "../components/shared/layout/GeneralLayout";
 import DashboardPage from "../pages/dashboard/DashboardPage";
+import AnalyticsPage from "../pages/analytics/AnalyticsPage";
 import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 import SocialCallbackPage from "../pages/auth/SocialCallbackPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
+
+// Placeholder components for routes not yet fully built
+const TransactionsPage = () => <div>Transactions (coming soon)</div>;
+const UsersPage = () => <div>Users (coming soon)</div>;
+const SettingsPage = () => <div>Settings (coming soon)</div>;
 
 export default function AppRoutes() {
   return (
@@ -23,7 +28,7 @@ export default function AppRoutes() {
         element={<SocialCallbackPage />}
       />
 
-      {/* Protected routes – wrap the entire layout so all nested pages are guarded */}
+      {/* Protected routes – GeneralLayout wraps all admin pages */}
       <Route
         path="/dashboard"
         element={
@@ -32,17 +37,15 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        {/* The dashboard main view */}
         <Route index element={<DashboardPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
+        <Route path="transactions" element={<TransactionsPage />} />
+        <Route path="users" element={<UsersPage />} />
+        <Route path="settings" element={<SettingsPage />} />
 
-        {/* Future protected sub-pages can be added here, e.g.:
-            <Route path="analytics" element={<AnalyticsPage />} />
-            <Route path="transactions" element={<TransactionsPage />} />
-            <Route path="users" element={<UsersPage />} />
-        */}
       </Route>
 
-      {/* Unknown routes redirect to login (as per original logic) */}
+      {/* Unknown routes redirect to login */}
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

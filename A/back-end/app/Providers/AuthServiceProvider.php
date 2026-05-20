@@ -37,7 +37,7 @@ class AuthServiceProvider extends ServiceProvider
             in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
 
         Gate::define('view-analytics', fn (User $u) =>
-            in_array($roleOf($u), ['Adminstrator', 'Editor', 'Moderator']));
+            in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
 
         Gate::define('track-admin-page', fn (User $u) =>
             in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));

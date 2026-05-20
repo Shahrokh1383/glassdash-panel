@@ -205,11 +205,10 @@ button.nav-link { background: none; border: none; font: inherit; color: inherit;
 /* Legend */
 .legend { display: flex; flex-direction: column; gap: 12px; }
 .legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); }
-.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block;}
 .legend-dot.emerald { background: var(--emerald-light); }
 .legend-dot.gold { background: var(--gold); }
 .legend-dot.coral { background: var(--coral); }
-
 /* Status Badges */
 .status-badge { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }

@@ -1,8 +1,22 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks/auth/useAuth";
+
+// Map route paths to human‑readable titles – easy to extend later
+const PAGE_TITLES = {
+  "/dashboard": "Dashboard Overview",
+  "/dashboard/analytics": "Analytics",
+  "/dashboard/transactions": "Transactions",
+  "/dashboard/users": "Users",
+  "/dashboard/settings": "Settings",
+};
 
 const TopHeader = ({ onMenuToggle }) => {
   const { user } = useAuth();
+  const location = useLocation();
+
+  // Fallback to the default title if path is not in the map
+  const currentTitle = PAGE_TITLES[location.pathname] ?? "Dashboard Overview";
 
   const toggleTheme = () => {
     const html = document.documentElement;
@@ -20,7 +34,7 @@ const TopHeader = ({ onMenuToggle }) => {
           <i className="fa-solid fa-bars" />
         </button>
         <div className="page-header">
-          <h1 className="page-title">Dashboard Overview</h1>
+          <h1 className="page-title">{currentTitle}</h1>
         </div>
       </div>
       <div className="header-right">

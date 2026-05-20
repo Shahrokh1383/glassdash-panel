@@ -6,6 +6,7 @@ Enums\ActivityLogType.php
 Enums\UserRole.php
 Http
 Http\Controllers
+Http\Controllers\AnalyticsController.php
 Http\Controllers\Controller.php
 Http\Controllers\DashboardController.php
 Http\Controllers\Auth
@@ -15,14 +16,20 @@ Http\Controllers\Auth\LogoutController.php
 Http\Controllers\Auth\RegisterController.php
 Http\Controllers\Auth\ResetPasswordController.php
 Http\Controllers\Auth\SocialAuthController.php
+Http\Controllers\Tracking
+Http\Controllers\Tracking\AdminPageViewController.php
 Http\Middleware
 Http\Middleware\CheckRole.php
 Http\Requests
+Http\Requests\Analytics
+Http\Requests\Analytics\AnalyticsFilterRequest.php
 Http\Requests\Auth
 Http\Requests\Auth\ForgotPasswordRequest.php
 Http\Requests\Auth\LoginRequest.php
 Http\Requests\Auth\RegisterRequest.php
 Http\Requests\Auth\ResetPasswordRequest.php
+Http\Requests\Tracking
+Http\Requests\Tracking\AdminPageViewRequest.php
 Http\Resources
 Http\Resources\ActivityLogResource.php
 Http\Resources\OrderResource.php
@@ -41,5 +48,6 @@ Providers\AppServiceProvider.php
 Providers\AuthServiceProvider.php
 Services
 Services\ActivityLogService.php
+Services\AnalyticsService.php
 Services\AuthService.php
 Services\DashboardService.php

@@ -6,7 +6,7 @@ export function useDashboardData(period = "daily") {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);   // only for first load
   const [error, setError] = useState(null);
-  const toast = useToast();
+  const { showToast } = useToast();   // destructure showToast
   const initialLoadDone = useRef(false);
 
   const fetchData = useCallback(async () => {
@@ -22,12 +22,12 @@ export function useDashboardData(period = "daily") {
     } catch (err) {
       const message =
         err.response?.data?.message || err.message || "Failed to load dashboard data.";
-      toast.error(message);
+      showToast("error", "Dashboard Error", message);
       setError(err);
     } finally {
       setLoading(false);
     }
-  }, [period, toast]);
+  }, [period, showToast]);
 
   useEffect(() => {
     fetchData();

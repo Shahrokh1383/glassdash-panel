@@ -104,8 +104,8 @@ class AnalyticsService
                 ->get();
 
             return $pages->map(fn($page) => [
-                'url' => $page->page_url,
-                'views' => (int) $page->views,
+                'page_url' => $page->page_url,
+                'count' => (int) $page->views,
             ])->toArray();
         });
     }

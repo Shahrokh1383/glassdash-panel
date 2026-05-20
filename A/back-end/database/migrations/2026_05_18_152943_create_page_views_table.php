@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('browser')->nullable();
             $table->string('country')->nullable();
             $table->timestamp('visited_at')->useCurrent()->index();
+
+            // Indexes
+            $table->index(['visited_at', 'session_id']);
         });
     }
 

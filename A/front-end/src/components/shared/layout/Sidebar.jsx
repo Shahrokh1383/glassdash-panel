@@ -1,10 +1,36 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks/auth/useAuth";
+
+// Helper: extract initials from user object
+// Tries firstName+lastName, then splits name by space, finally fallback to first two chars
+const getUserInitials = (user) => {
+  if (!user) return "??";
+
+  const { firstName, lastName, name } = user;
+
+  if (firstName && lastName) {
+    return (firstName[0] + lastName[0]).toUpperCase();
+  }
+
+  const fullName = name || firstName || lastName || "";
+  const parts = fullName.trim().split(/\s+/);
+
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  // Single name – take first two characters (or one if short)
+  return fullName.slice(0, 2).toUpperCase() || "NA";
+};
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { user, logout } = useAuth();
+  const location = useLocation();
 
   const sidebarClass = `sidebar${isOpen ? " active" : ""}`;
+
+  const isActive = (path) => (location.pathname === path ? "active" : "");
 
   return (
     <>
@@ -22,35 +48,35 @@ const Sidebar = ({ isOpen, onClose }) => {
           <div className="nav-section">
             <span className="nav-label">MAIN MENU</span>
             <ul className="nav-list">
-              <li className="nav-item active">
-                <a href="/dashboard" className="nav-link">
+              <li className={`nav-item ${isActive("/dashboard")}`}>
+                <Link to="/dashboard" className="nav-link">
                   <i className="fa-solid fa-grid-2" />
                   <span>Dashboard</span>
-                </a>
+                </Link>
               </li>
-              <li className="nav-item">
-                <a href="/analytics" className="nav-link">
+              <li className={`nav-item ${isActive("/dashboard/analytics")}`}>
+                <Link to="/dashboard/analytics" className="nav-link">
                   <i className="fa-solid fa-chart-line" />
                   <span>Analytics</span>
-                </a>
+                </Link>
               </li>
-              <li className="nav-item">
-                <a href="/transactions" className="nav-link">
+              <li className={`nav-item ${isActive("/dashboard/transactions")}`}>
+                <Link to="/dashboard/transactions" className="nav-link">
                   <i className="fa-solid fa-receipt" />
                   <span>Transactions</span>
-                </a>
+                </Link>
               </li>
-              <li className="nav-item">
-                <a href="/users" className="nav-link">
+              <li className={`nav-item ${isActive("/dashboard/users")}`}>
+                <Link to="/dashboard/users" className="nav-link">
                   <i className="fa-solid fa-users" />
                   <span>Users</span>
-                </a>
+                </Link>
               </li>
-              <li className="nav-item">
-                <a href="/settings" className="nav-link">
+              <li className={`nav-item ${isActive("/dashboard/settings")}`}>
+                <Link to="/dashboard/settings" className="nav-link">
                   <i className="fa-solid fa-gear" />
                   <span>Settings</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -66,26 +92,32 @@ const Sidebar = ({ isOpen, onClose }) => {
             </ul>
           </div>
         </nav>
+
         <div className="sidebar-footer">
-          <div className="user-profile">
-            <div className="user-avatar emerald">
-              {user?.name
-                ?.split(" ")
-                .map((n) => n[0])
-                .join("")
-                .toUpperCase() || "U"}
+          {user ? (
+            <div className="user-profile">
+              <div className="user-avatar">{getUserInitials(user)}</div>
+              <div className="user-info">
+                <span className="user-name">
+                  {user.firstName && user.lastName
+                    ? `${user.firstName} ${user.lastName}`
+                    : user.name || user.firstName || user.lastName || "Unknown"}
+                </span>
+                <span className="user-role">{user.role || "User"}</span>
+              </div>
             </div>
-            <div className="user-info">
-              <span className="user-name">{user?.name || "User"}</span>
-              <span className="user-role">{user?.role || "Role"}</span>
+          ) : (
+            <div className="user-profile">
+              <div className="user-avatar">??</div>
+              <div className="user-info">
+                <span className="user-name">Not logged in</span>
+                <span className="user-role">–</span>
+              </div>
             </div>
-            <i className="fa-solid fa-chevron-down" />
-          </div>
+          )}
         </div>
       </aside>
-      {isOpen && (
-        <div className="sidebar-overlay active" onClick={onClose} />
-      )}
+      {isOpen && <div className="sidebar-overlay active" onClick={onClose} />}
     </>
   );
 };
