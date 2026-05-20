@@ -7,7 +7,7 @@ import { AuthProvider } from "./context/auth/AuthContext";
 import "./css/app.css";   // global styles
 import "./css/auth.css";  // auth-specific styles
 import "./css/dashboard.css"; // dashboard-specific style
-import "./css/analytics.css"; // dashboard-specific style
+import "./css/analytics.css"; // analytics-specific style
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
