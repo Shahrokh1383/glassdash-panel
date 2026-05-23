@@ -41,5 +41,11 @@ class AuthServiceProvider extends ServiceProvider
 
         Gate::define('track-admin-page', fn (User $u) =>
             in_array($roleOf($u), ['Administrator', 'Editor', 'Moderator']));
+
+        Gate::define('view-users', fn (User $u) => in_array($roleOf($u), ['Administrator', 'Moderator']));
+        Gate::define('create-users', fn (User $u) => $roleOf($u) === 'Administrator');
+        Gate::define('update-users', fn (User $u) => $roleOf($u) === 'Administrator');
+        Gate::define('delete-users', fn (User $u) => $roleOf($u) === 'Administrator');
+        Gate::define('export-users', fn (User $u) => $roleOf($u) === 'Administrator');
     }
 }

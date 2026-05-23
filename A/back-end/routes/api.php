@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\{
 };
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\UserController;
 
 // Public auth routes
 Route::post('/auth/register', RegisterController::class);
@@ -36,5 +37,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/devices', [AnalyticsController::class, 'devices']);
         Route::get('/browsers', [AnalyticsController::class, 'browsers']);
         Route::get('/countries', [AnalyticsController::class, 'countries']);
+    });
+
+    Route::prefix('users')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->middleware('can:view-users');
+        Route::post('/', [UserController::class, 'store'])->middleware('can:create-users');
+        Route::get('/export', [UserController::class, 'export'])->middleware('can:export-users');
+        Route::get('/{id}', [UserController::class, 'show'])->middleware('can:view-users');
+        Route::put('/{id}', [UserController::class, 'update'])->middleware('can:update-users');
+        Route::delete('/{id}', [UserController::class, 'destroy'])->middleware('can:delete-users');
     });
 });
