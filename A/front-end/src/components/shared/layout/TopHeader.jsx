@@ -1,8 +1,9 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks/auth/useAuth";
+import SearchBar from "../ui/SearchBar";
+import { useSearch } from "../../../context/search/SearchContext";
 
-// Map route paths to human‑readable titles – easy to extend later
 const PAGE_TITLES = {
   "/dashboard": "Dashboard Overview",
   "/dashboard/analytics": "Analytics",
@@ -14,9 +15,9 @@ const PAGE_TITLES = {
 const TopHeader = ({ onMenuToggle }) => {
   const { user } = useAuth();
   const location = useLocation();
-
-  // Fallback to the default title if path is not in the map
   const currentTitle = PAGE_TITLES[location.pathname] ?? "Dashboard Overview";
+
+  const { searchConfig } = useSearch();   // { onSearch, placeholder }
 
   const toggleTheme = () => {
     const html = document.documentElement;
@@ -38,10 +39,13 @@ const TopHeader = ({ onMenuToggle }) => {
         </div>
       </div>
       <div className="header-right">
-        <div className="search-box">
-          <i className="fa-solid fa-magnifying-glass" />
-          <input type="text" placeholder="Search anything..." />
-        </div>
+        {/* Show the debounced search bar only when a page provides a search handler */}
+        {searchConfig.onSearch && (
+          <SearchBar
+            placeholder={searchConfig.placeholder}
+            onSearch={searchConfig.onSearch}
+          />
+        )}
         <div className="header-actions">
           <button className="action-btn">
             <i className="fa-solid fa-bell" />

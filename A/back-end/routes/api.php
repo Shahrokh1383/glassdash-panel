@@ -42,6 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('users')->group(function () {
         Route::get('/', [UserController::class, 'index'])->middleware('can:view-users');
         Route::post('/', [UserController::class, 'store'])->middleware('can:create-users');
+        Route::get('/stats', [UserController::class, 'stats'])->middleware('can:view-users');
         Route::get('/export', [UserController::class, 'export'])->middleware('can:export-users');
         Route::get('/{id}', [UserController::class, 'show'])->middleware('can:view-users');
         Route::put('/{id}', [UserController::class, 'update'])->middleware('can:update-users');

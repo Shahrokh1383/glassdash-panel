@@ -11,10 +11,9 @@ use App\Models\Order;
 use App\Models\ActivityLog;
 use App\Models\PageView;
 
-
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -55,6 +54,7 @@ class User extends Authenticatable
             'last_active_at' => 'datetime',
             'password' => 'hashed',
             'role' => \App\Enums\UserRole::class,
+            'deleted_at' => 'datetime',
         ];
     }
 
@@ -66,7 +66,6 @@ class User extends Authenticatable
         if (!$this->last_active_at) {
             return 'offline';
         }
-        // Active within last 5 minutes, else offline
         return $this->last_active_at->diffInMinutes(now()) < 5 ? 'online' : 'offline';
     }
 

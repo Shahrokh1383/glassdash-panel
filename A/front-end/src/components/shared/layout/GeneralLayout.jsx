@@ -4,6 +4,7 @@ import Sidebar from "./Sidebar";
 import TopHeader from "./TopHeader";
 import BackgroundOrbs from "../effects/BackgroundOrbs";
 import { useAdminTracking } from "../../../hooks/tracking/useAdminTracking";
+import { SearchProvider } from "../../../context/search/SearchContext";
 
 const GeneralLayout = () => {
   useAdminTracking() // enables automatic tracking for all admin pages
@@ -14,24 +15,21 @@ const GeneralLayout = () => {
   const closeSidebar = useCallback(() => setSidebarOpen(false), []);
 
   return (
-    <>
-      <BackgroundOrbs />
-      <div className="dashboard-wrapper">
-        <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
-        <main className="main-content">
-          <TopHeader onMenuToggle={toggleSidebar} />
-          <div className="dashboard-content">
-            <Outlet />
-            <footer className="dashboard-footer">
-              <p>
-                Copyright © 2026 Your Company. Designed by{" "}
-                <a href="#">Shahrokh1383</a>
-              </p>
-            </footer>
-          </div>
-        </main>
-      </div>
-    </>
+  <SearchProvider>
+    <BackgroundOrbs />
+    <div className="dashboard-wrapper">
+      <Sidebar isOpen={sidebarOpen} onClose={closeSidebar} />
+      <main className="main-content">
+        <TopHeader onMenuToggle={toggleSidebar} />
+        <div className="dashboard-content">
+          <Outlet />
+          <footer className="dashboard-footer">
+            <p>Copyright © 2026 Your Company. Designed by <a href="#">Shahrokh1383</a></p>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </SearchProvider>
   );
 };
 

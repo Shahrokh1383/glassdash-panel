@@ -94,6 +94,18 @@ class UserController extends Controller
     }
 
     /**
+    * Get user statistics for the KPI cards.
+    */
+    public function  stats(): JsonResponse
+    {
+        $stats = $this->userService->getStats();
+
+        return response()->json([
+            'success' => true,
+            'data'    => $stats,
+        ]);
+    }
+    /**
      * Export users as CSV.
      */
     public function export(): StreamedResponse

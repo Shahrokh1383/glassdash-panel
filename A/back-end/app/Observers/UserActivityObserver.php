@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Enums\ActivityLogType;
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Services\ActivityLogService;
 
@@ -30,10 +31,8 @@ class UserActivityObserver
         $changes = $user->getChanges();
         $original = $user->getOriginal();
 
-        // Build a list of changed fields with old → new values.
         $details = [];
         foreach ($changes as $attribute => $newValue) {
-            // Skip internal attributes and timestamps
             if (in_array($attribute, ['updated_at', 'last_active_at', 'password', 'remember_token'])) {
                 continue;
             }
@@ -41,15 +40,16 @@ class UserActivityObserver
             $oldValue = $original[$attribute] ?? null;
 
             if ($attribute === 'role') {
-                $details[] = "role from \"{$oldValue}\" to \"{$newValue}\"";
+                $oldRole = $oldValue instanceof UserRole ? $oldValue->value : (string) $oldValue;
+                $newRole = $newValue instanceof UserRole ? $newValue->value : (string) $newValue;
+                $details[] = "role from \"{$oldRole}\" to \"{$newRole}\"";
             } else {
-                // For other fields, just indicate they changed (avoid exposing sensitive data in log)
                 $details[] = "{$attribute}";
             }
         }
 
         if (empty($details)) {
-            return; // no meaningful change
+            return;
         }
 
         $description = "User \"{$user->name}\" updated " . implode(', ', $details) . '.';

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import GeneralLayout from "../components/shared/layout/GeneralLayout";
 import DashboardPage from "../pages/dashboard/DashboardPage";
 import AnalyticsPage from "../pages/analytics/AnalyticsPage";
+import UsersPage from "../pages/users/UsersPage";
 import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
@@ -12,7 +13,6 @@ import ProtectedRoute from "../components/auth/ProtectedRoute";
 
 // Placeholder components for routes not yet fully built
 const TransactionsPage = () => <div>Transactions (coming soon)</div>;
-const UsersPage = () => <div>Users (coming soon)</div>;
 const SettingsPage = () => <div>Settings (coming soon)</div>;
 
 export default function AppRoutes() {
@@ -40,7 +40,14 @@ export default function AppRoutes() {
         <Route index element={<DashboardPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="transactions" element={<TransactionsPage />} />
-        <Route path="users" element={<UsersPage />} />
+        <Route
+          path="users"
+          element={
+            <ProtectedRoute allowedRoles={["Administrator", "Moderator"]}>
+              <UsersPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="settings" element={<SettingsPage />} />
 
       </Route>

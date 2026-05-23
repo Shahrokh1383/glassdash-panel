@@ -73,28 +73,36 @@ class UserService
      */
     public function exportUsers(): \Generator
     {
-        // Stream-friendly: yield one row at a time
-        $headers = ['ID', 'Name', 'Email', 'Phone', 'Bio', 'Role', 'Status', 'Last Active At', 'Created At', 'Updated At'];
+        yield ['ID', 'Name', 'Email', 'Phone', 'Bio', 'Role', 'Status', 'Last Active At', 'Created At', 'Updated At'];
 
-        // Yield header row
-        yield $headers;
+        foreach (User::withTrashed()->cursor() as $user) {
+            yield [
+                $user->id,
+                $user->name,
+                $user->email,
+                $user->phone ?? '',
+                $user->bio ?? '',
+                $user->role instanceof \App\Enums\UserRole ? $user->role->value : $user->role,
+                $user->status,
+                $user->last_active_at?->toISOString() ?? '',
+                $user->created_at->toISOString(),
+                $user->updated_at->toISOString(),
+            ];
+        }
+    }
 
-        // Chunk through users to avoid memory issues
-        User::withTrashed()->chunk(200, function ($users) {
-            foreach ($users as $user) {
-                yield [
-                    $user->id,
-                    $user->name,
-                    $user->email,
-                    $user->phone ?? '',
-                    $user->bio ?? '',
-                    $user->role instanceof \App\Enums\UserRole ? $user->role->value : $user->role,
-                    $user->status,
-                    $user->last_active_at?->toISOString() ?? '',
-                    $user->created_at->toISOString(),
-                    $user->updated_at->toISOString(),
-                ];
-            }
-        });
+    /**
+    * Return user statistics for the dashboard cards.
+    */
+    public function getStats(): array
+    {
+        $now = now();
+
+        return [
+            'total_users'   => User::count(),
+            'active_now'    => User::where('last_active_at', '>=', (clone $now)->subMinutes(5))->count(),
+            'new_today'     => User::whereDate('created_at', $now->toDateString())->count(),
+            'premium_users' => User::where('role', UserRole::Administrator)->count(),
+        ];
     }
 }

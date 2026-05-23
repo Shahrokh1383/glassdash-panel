@@ -1,21 +1,15 @@
-// src/components/auth/ProtectedRoute.jsx
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../hooks/auth/useAuth";
-import { isAdminRole } from "../../utils/roles";
 
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return <div className="auth-loader">Loading...</div>;
-  }
+  if (loading) return <div className="auth-loader">Loading...</div>;
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
+  if (!user) return <Navigate to="/login" replace />;
 
-  if (!isAdminRole(user.role)) {
-    return <Navigate to="/login" replace />;
+  if (allowedRoles && !allowedRoles.includes(user.role)) {
+    return <div className="auth-loader">Access Denied</div>;
   }
 
   return children;
