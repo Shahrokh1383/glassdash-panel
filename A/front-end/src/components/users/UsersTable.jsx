@@ -1,5 +1,6 @@
 import React from "react";
 import StatusBadge from "../shared/ui/StatusBadge";
+import TableCard from "../shared/cards/TableCard";
 import { useAuth } from "../../hooks/auth/useAuth";
 
 const getAvatarColor = (role) => {
@@ -22,7 +23,17 @@ const getInitials = (name) => {
     .slice(0, 2);
 };
 
-const UsersTable = ({ users, pagination, onPageChange, onEdit, onDelete, loading }) => {
+const UsersTable = ({
+  users,
+  pagination,
+  onPageChange,
+  onEdit,
+  onDelete,
+  loading,
+  title,
+  subtitle,
+  actions,
+}) => {
   const { user } = useAuth();
   const isAdmin = user?.role === "Administrator";
 
@@ -88,75 +99,83 @@ const UsersTable = ({ users, pagination, onPageChange, onEdit, onDelete, loading
     );
   };
 
-  if (loading) {
-    return <div className="text-center py-5">Loading users...</div>;
-  }
+  const renderContent = () => {
+    if (loading) {
+      return <div className="text-center py-5">Loading users...</div>;
+    }
 
-  if (!users.length) {
+    if (!users.length) {
+      return (
+        <div className="empty-state">
+          <i className="fa-solid fa-users-slash" />
+          <h4>No users found</h4>
+          <p>Try adjusting your search or add a new user.</p>
+        </div>
+      );
+    }
+
     return (
-      <div className="empty-state">
-        <i className="fa-solid fa-users-slash" />
-        <h4>No users found</h4>
-        <p>Try adjusting your search or add a new user.</p>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <div className="table-wrapper users-table-wrapper">
-        <table className="table-custom users-table">
-          <thead>
-            <tr>
-              <th>USER</th>
-              <th>ROLE</th>
-              <th>STATUS</th>
-              <th>JOINED</th>
-              <th>LAST ACTIVE</th>
-              {isAdmin && <th>ACTIONS</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((u) => (
-              <tr key={u.id}>
-                <td>
-                  <div className="user-cell">
-                    <div className={`user-cell-avatar avatar-${getAvatarColor(u.role)}`}>
-                      {getInitials(u.name)}
-                    </div>
-                    <div className="user-cell-info">
-                      <span className="user-cell-name">{u.name}</span>
-                      <span className="user-cell-email">{u.email}</span>
-                    </div>
-                  </div>
-                </td>
-                <td>
-                  <span className="role-badge">{u.role}</span>
-                </td>
-                <td>
-                  <StatusBadge status={u.status} />
-                </td>
-                <td>{new Date(u.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
-                <td>{u.last_active_at ? new Date(u.last_active_at).toLocaleString() : "Never"}</td>
-                {isAdmin && (
+      <>
+        <div className="table-wrapper users-table-wrapper">
+          <table className="table-custom users-table">
+            <thead>
+              <tr>
+                <th>USER</th>
+                <th>ROLE</th>
+                <th>STATUS</th>
+                <th>JOINED</th>
+                <th>LAST ACTIVE</th>
+                {isAdmin && <th>ACTIONS</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {users.map((u) => (
+                <tr key={u.id}>
                   <td>
-                    <div className="action-cell">
-                      <button className="btn-action edit" onClick={() => onEdit(u)} title="Edit">
-                        <i className="fa-solid fa-pencil" />
-                      </button>
-                      <button className="btn-action delete" onClick={() => onDelete(u.id)} title="Delete">
-                        <i className="fa-solid fa-trash" />
-                      </button>
+                    <div className="user-cell">
+                      <div className={`user-cell-avatar avatar-${getAvatarColor(u.role)}`}>
+                        {getInitials(u.name)}
+                      </div>
+                      <div className="user-cell-info">
+                        <span className="user-cell-name">{u.name}</span>
+                        <span className="user-cell-email">{u.email}</span>
+                      </div>
                     </div>
                   </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {renderPagination()}
-    </>
+                  <td>
+                    <span className="role-badge">{u.role}</span>
+                  </td>
+                  <td>
+                    <StatusBadge status={u.status} />
+                  </td>
+                  <td>{new Date(u.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
+                  <td>{u.last_active_at ? new Date(u.last_active_at).toLocaleString() : "Never"}</td>
+                  {isAdmin && (
+                    <td>
+                      <div className="action-cell">
+                        <button className="btn-action edit" onClick={() => onEdit(u)} title="Edit">
+                          <i className="fa-solid fa-pencil" />
+                        </button>
+                        <button className="btn-action delete" onClick={() => onDelete(u.id)} title="Delete">
+                          <i className="fa-solid fa-trash" />
+                        </button>
+                      </div>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {renderPagination()}
+      </>
+    );
+  };
+
+  return (
+    <TableCard className="users-table-card" title={title} subtitle={subtitle} actions={actions}>
+      {renderContent()}
+    </TableCard>
   );
 };
 

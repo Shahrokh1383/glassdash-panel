@@ -12,7 +12,7 @@ const AnalyticsTrafficSection = () => {
 
   const trafficData = data?.traffic;
 
-  // به‌محض اینکه داده‌ای وجود داشته باشد، کل بخش را نمایش بده (بدون تأخیر)
+  // instantly show if there is any data without any delay
   if (!trafficData || trafficData.length === 0) return null;
 
   // Theme changes without destroying chart

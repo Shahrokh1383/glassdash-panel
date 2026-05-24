@@ -38,6 +38,7 @@ class UserService
     public function createUser(array $data): User
     {
         $data['password'] = Hash::make($data['password']);
+        $data['email_verified_at'] = now();
         // If role not provided, default to User
         if (empty($data['role'])) {
             $data['role'] = UserRole::User;

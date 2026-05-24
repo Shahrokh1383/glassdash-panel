@@ -98,36 +98,29 @@ const UsersPage = () => {
 
       <div className="row g-4">
         <div className="col-12">
-          <div className="glass-card users-table-card">
-            <div className="card-header-custom">
-              <div>
-                <h3 className="card-title">All Users</h3>
-                <p className="card-subtitle">Manage your user base</p>
-              </div>
-              <div className="table-actions">
-                {isAdmin && (
+          <UsersTable
+            users={users}
+            pagination={pagination}
+            loading={loading}
+            onPageChange={changePage}
+            onEdit={openEditModal}
+            onDelete={openDeleteModal}
+            title="All Users"
+            subtitle="Manage your user base"
+            actions={
+              isAdmin ? (
+                <>
                   <button className="btn-glass btn-primary" onClick={openCreateModal}>
                     <i className="fa-solid fa-plus" />
                     Add User
                   </button>
-                )}
-                {isAdmin && (
                   <button className="btn-glass" onClick={exportUsers}>
                     Export
                   </button>
-                )}
-              </div>
-            </div>
-
-            <UsersTable
-              users={users}
-              pagination={pagination}
-              loading={loading}
-              onPageChange={changePage}
-              onEdit={openEditModal}
-              onDelete={openDeleteModal}
-            />
-          </div>
+                </>
+              ) : undefined
+            }
+          />
         </div>
       </div>
 
