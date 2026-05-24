@@ -12,7 +12,6 @@ import SocialCallbackPage from "../pages/auth/SocialCallbackPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 
 // Placeholder components for routes not yet fully built
-const TransactionsPage = () => <div>Transactions (coming soon)</div>;
 const SettingsPage = () => <div>Settings (coming soon)</div>;
 
 export default function AppRoutes() {
@@ -39,7 +38,6 @@ export default function AppRoutes() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="analytics" element={<AnalyticsPage />} />
-        <Route path="transactions" element={<TransactionsPage />} />
         <Route
           path="users"
           element={

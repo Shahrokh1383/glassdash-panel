@@ -60,12 +60,6 @@ const Sidebar = ({ isOpen, onClose }) => {
                   <span>Analytics</span>
                 </Link>
               </li>
-              <li className={`nav-item ${isActive("/dashboard/transactions")}`}>
-                <Link to="/dashboard/transactions" className="nav-link">
-                  <i className="fa-solid fa-receipt" />
-                  <span>Transactions</span>
-                </Link>
-              </li>
               <li className={`nav-item ${isActive("/dashboard/users")}`}>
                 <Link to="/dashboard/users" className="nav-link">
                   <i className="fa-solid fa-users" />
