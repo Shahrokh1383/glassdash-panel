@@ -11,6 +11,10 @@ use App\Http\Controllers\Auth\{
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\Settings\ProfileController;
+use App\Http\Controllers\Settings\SecurityController;
+use App\Http\Controllers\Settings\TokenController;
+
 
 // Public auth routes
 Route::post('/auth/register', RegisterController::class);
@@ -47,5 +51,23 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/{id}', [UserController::class, 'show'])->middleware('can:view-users');
         Route::put('/{id}', [UserController::class, 'update'])->middleware('can:update-users');
         Route::delete('/{id}', [UserController::class, 'destroy'])->middleware('can:delete-users');
+    });
+
+    // Settings
+    Route::prefix('settings')->group(function () {
+        // Profile
+        Route::get('/profile', [ProfileController::class, 'profile']);
+        Route::put('/profile', [ProfileController::class, 'update']);
+        Route::post('/avatar', [ProfileController::class, 'uploadAvatar']);
+    
+        // Security
+        Route::post('/change-password', [SecurityController::class, 'changePassword']);
+        Route::post('/2fa/enable', [SecurityController::class, 'enableTwoFactor']);
+        Route::post('/2fa/confirm', [SecurityController::class, 'confirmTwoFactor']);
+        Route::post('/2fa/disable', [SecurityController::class, 'disableTwoFactor']);
+    
+        // Sessions (tokens)
+        Route::get('/tokens', [TokenController::class, 'index']);
+        Route::delete('/tokens/{id}', [TokenController::class, 'destroy']);
     });
 });
