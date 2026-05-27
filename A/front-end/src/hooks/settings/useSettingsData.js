@@ -15,13 +15,15 @@ export function useSettingsData() {
   const [qrCodeSvg, setQrCodeSvg] = useState(null);
   const [twoFactorSecret, setTwoFactorSecret] = useState(null);
   const [is2FASetup, setIs2FASetup] = useState(false); // after enable but before confirm
+  const [recoveryCodes, setRecoveryCodes] = useState(null);
 
   // Fetch initial data
   const fetchProfile = useCallback(async () => {
     try {
       const res = await settingsService.getProfile();
-      setProfile(res.data.data);
-      setIs2FAEnabled(!!res.data.data.two_factor_confirmed_at); // adjust based on actual response
+      const data = res.data.data;
+      setProfile(data);
+      setIs2FAEnabled(!!data.two_factor_confirmed_at); // adjust based on actual response
     } catch (err) {
       setError(err);
     }
@@ -109,14 +111,20 @@ export function useSettingsData() {
   const confirm2FA = useCallback(
     async (code) => {
       try {
-        await settingsService.confirm2FA(code);
+        const res = await settingsService.confirm2FA(code);
         setIs2FAEnabled(true);
         setIs2FASetup(false);
         setQrCodeSvg(null);
+        // Store recovery codes for display
+        if (res.data.recovery_codes) {
+          setRecoveryCodes(res.data.recovery_codes);
+        }
         showToast("success", "2FA Enabled", "Two-factor authentication is now active.");
+        return res.data.recovery_codes;   // return them for immediate use
       } catch (err) {
         const msg = err.response?.data?.message || "Invalid verification code.";
         showToast("error", "Error", msg);
+        return null;
       }
     },
     [showToast]
@@ -127,6 +135,7 @@ export function useSettingsData() {
       try {
         await settingsService.disable2FA(code);
         setIs2FAEnabled(false);
+        setRecoveryCodes(null);
         showToast("success", "2FA Disabled", "Two-factor authentication has been turned off.");
       } catch (err) {
         const msg = err.response?.data?.message || "Failed to disable 2FA.";
@@ -160,6 +169,8 @@ export function useSettingsData() {
     qrCodeSvg,
     twoFactorSecret,
     is2FASetup,
+    recoveryCodes,
+    setRecoveryCodes,
     updateProfile,
     handleAvatarUpload,
     changePassword,

@@ -463,6 +463,10 @@ select.form-control-glass {
     box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
 }
 
+.recovery-codes-panel {
+  border-left: 5px solid #ffc107;
+}
+
 /* Responsive Adjustments */
 @media (max-width: 991.98px) {
     .settings-nav-card {
