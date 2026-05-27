@@ -87,13 +87,22 @@ class SecurityController extends Controller
             return response()->json(['message' => 'Two-factor authentication is not enabled.'], 400);
         }
 
-        if (!$this->twoFactorService->verify($user->two_factor_secret, $request->code)) {
+        $code = $request->code;
+
+        // First try standard TOTP verification
+        $totpValid = $this->twoFactorService->verify($user->two_factor_secret, $code);
+
+        // If TOTP fails, try recovery code
+        if (!$totpValid && !$this->twoFactorService->verifyRecoveryCode($user, $code)) {
             return response()->json([
-                'message' => 'Invalid verification code.',
+                'message' => 'Invalid verification code or recovery code.',
                 'errors' => ['code' => ['The provided code is invalid.']],
             ], 422);
         }
 
+        // Optionally, if a recovery code was used, you could "consume" it here
+        // (e.g., replace it with a new one or mark it as used).
+        // For now, we simply disable 2FA.
         $this->twoFactorService->disable($user);
 
         return response()->json(['message' => 'Two-factor authentication disabled successfully.']);

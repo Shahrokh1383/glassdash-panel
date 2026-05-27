@@ -120,10 +120,9 @@ const TwoFactorSection = ({
                 <input
                   type="text"
                   className="form-control-glass me-2"
-                  placeholder="Enter code"
+                  placeholder="6-digit code or recovery code"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  maxLength={6}
                   style={{ width: '200px' }}
                 />
                 <button
