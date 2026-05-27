@@ -23,6 +23,7 @@ class ProfileController extends Controller
                 'bio' => $user->bio,
                 'avatar' => $user->avatar ? asset('storage/' . $user->avatar) : null,
                 'status' => $user->status,
+                'two_factor_confirmed_at' => $user->two_factor_confirmed_at,
             ],
         ]);
     }

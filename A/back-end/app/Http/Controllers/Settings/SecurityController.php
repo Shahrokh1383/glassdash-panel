@@ -66,8 +66,11 @@ class SecurityController extends Controller
         }
 
         if ($this->twoFactorService->verify($user->two_factor_secret, $request->code)) {
-            $this->twoFactorService->confirm($user);
-            return response()->json(['message' => 'Two-factor authentication enabled successfully.']);
+            $recoveryCodes = $this->twoFactorService->confirm($user);
+            return response()->json([
+                'message' => 'Two-factor authentication enabled successfully.',
+                'recovery_codes' => $recoveryCodes, // show only this time
+                ]);
         }
 
         return response()->json([
