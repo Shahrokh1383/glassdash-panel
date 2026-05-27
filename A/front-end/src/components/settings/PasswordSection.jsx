@@ -14,6 +14,8 @@ const PasswordSection = ({ onSubmit, submitting }) => {
     confirm: false,
   });
 
+  const [passwordError, setPasswordError] = useState('');
+
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }));
 
@@ -23,9 +25,18 @@ const PasswordSection = ({ onSubmit, submitting }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (form.new_password.length < 8) {
+        setPasswordError('Password must be at least 8 characters.');
+        return;
+    }
+    if (!/[0-9]/.test(form.new_password)) {
+        setPasswordError('Password must contain at least one number.');
+        return;
+    }
+    setPasswordError('');
     if (form.new_password !== form.new_password_confirmation) {
-      alert('New passwords do not match.');
-      return;
+        alert('New passwords do not match.');
+        return;
     }
     onSubmit(form);
   };
@@ -49,6 +60,7 @@ const PasswordSection = ({ onSubmit, submitting }) => {
               onChange={handleChange}
               required
             />
+            {passwordError && <div style={{ color: 'var(--coral)', fontSize: '0.85rem', marginTop: '0.25rem' }}>{passwordError}</div>}
             <button
               type="button"
               className="password-toggle"

@@ -15,6 +15,7 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState('');
   const [confirmPassword, setConfirmPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
 
@@ -24,6 +25,11 @@ export default function RegisterPage() {
     if (name.trim().length < 2) return;
     if (!validateEmail(email)) return;
     if (password.length < 8) return;
+    if (!/[0-9]/.test(password)) {
+      setPasswordError('Password must contain at least one number.');
+      return;
+    }
+    setPasswordError('');
     if (password !== confirmPassword) return;
     if (!acceptedTerms) return;
 
@@ -80,6 +86,7 @@ export default function RegisterPage() {
           autoComplete="new-password"
         />
         {password && <PasswordStrengthMeter password={password} />}
+        {passwordError && <div style={{ color: 'var(--coral)', fontSize: '0.85rem', marginTop: '0.25rem' }}>{passwordError}</div>}
 
         <PasswordInput
           id="confirmPassword"

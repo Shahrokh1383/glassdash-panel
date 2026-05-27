@@ -5,6 +5,7 @@ namespace App\Http\Requests\Users;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
 use App\Enums\UserRole;
+use Illuminate\Support\Facades\Password;
 
 class StoreUserRequest extends FormRequest
 {
@@ -19,7 +20,10 @@ class StoreUserRequest extends FormRequest
         return [
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => [
+                'required', 'string', 'confirmed',
+                Password::min(8)->letters()->numbers(),
+            ],
             'role'     => ['required', new Enum(UserRole::class)],
             'phone'    => ['nullable', 'string', 'max:20'],
             'bio'      => ['nullable', 'string', 'max:1000'],

@@ -2,12 +2,14 @@ import React, { useState, useCallback } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import TopHeader from "./TopHeader";
+import { useDocumentTitle } from "../../../hooks/auth/useDocumentTitle";
 import BackgroundOrbs from "../effects/BackgroundOrbs";
 import { useAdminTracking } from "../../../hooks/tracking/useAdminTracking";
 import { SearchProvider } from "../../../context/search/SearchContext";
 
 const GeneralLayout = () => {
   useAdminTracking() // enables automatic tracking for all admin pages
+  useDocumentTitle(); // resets title to default (GlassDash Admin-Panel)
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 

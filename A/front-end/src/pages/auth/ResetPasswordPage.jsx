@@ -14,11 +14,16 @@ export default function ResetPasswordPage() {
 
   const { resetPassword, loading } = useAuth();
   const [password, setPassword] = useState("");
+  const [passwordError, setPasswordError] = useState('');
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (password.length < 8) return;
+    if (!/[0-9]/.test(password)) {
+      setPasswordError('Password must contain at least one number.');
+      return;
+    }
     if (password !== confirmPassword) return;
 
     try {
@@ -40,6 +45,7 @@ export default function ResetPasswordPage() {
           autoComplete="new-password"
         />
         {password && <PasswordStrengthMeter password={password} />}
+        {passwordError && <div style={{ color: 'var(--coral)', fontSize: '0.85rem', marginTop: '0.25rem' }}>{passwordError}</div>}
 
         <PasswordInput
           id="confirmPassword"
