@@ -69,9 +69,11 @@ export function useSettingsData() {
       await settingsService.deleteAvatar();
       setProfile(prev => ({ ...prev, avatar: null }));
       showToast("success", "Deleted", "Avatar removed.");
+      return null;
     } catch (err) {
       const msg = err.response?.data?.message || "Failed to delete avatar.";
       showToast("error", "Error", msg);
+      return null; // still return null even on failure so component can decide
     }
   }, [showToast]);
 
@@ -79,11 +81,14 @@ export function useSettingsData() {
     async (file) => {
       try {
         const res = await settingsService.uploadAvatar(file);
-        setProfile((prev) => ({ ...prev, avatar: res.data.avatar_url }));
+        const avatarUrl = res.data.avatar_url;
+        setProfile((prev) => ({ ...prev, avatar: avatarUrl }));
         showToast("success", "Success", "Avatar updated successfully.");
+        return avatarUrl;
       } catch (err) {
         const msg = err.response?.data?.message || "Failed to upload avatar.";
         showToast("error", "Error", msg);
+        return null;
       }
     },
     [showToast]
@@ -184,6 +189,7 @@ export function useSettingsData() {
     setRecoveryCodes,
     updateProfile,
     handleAvatarUpload,
+    handleAvatarDelete,
     changePassword,
     enable2FA,
     confirm2FA,

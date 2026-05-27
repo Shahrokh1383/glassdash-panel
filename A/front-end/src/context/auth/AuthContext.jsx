@@ -45,7 +45,16 @@ export function AuthProvider({ children }) {
         })
         .finally(() => setLoading(false));
     }
-  }, []) // dun once on mount
+  }, []); // dun once on mount
+
+  // Merge partial user data into the current user and persist
+  const updateUser = useCallback((partial) => {
+    setUser(prev => {
+      const updated = { ...prev, ...partial };
+      localStorage.setItem("auth_user", JSON.stringify(updated));
+      return updated;
+    });
+  }, []);
   // Helper to store token + user and redirect
   const handleAuthSuccess = useCallback(
     (token, userData) => {
@@ -200,6 +209,7 @@ export function AuthProvider({ children }) {
         resetPassword,
         logout,
         handleSocialCallback,
+        updateUser,
       }}
     >
       {children}

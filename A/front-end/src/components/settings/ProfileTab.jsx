@@ -2,9 +2,11 @@ import React, { useState, useRef, useEffect } from "react";
 import { useSettingsData } from "../../hooks/settings/useSettingsData";
 import GlassCard from "../shared/cards/GlassCard";
 import Modal from "../shared/ui/Modal";
+import { useAuth } from "../../hooks/auth/useAuth";
 
 const ProfileTab = () => {
   const { profile, updateProfile, handleAvatarUpload, handleAvatarDelete } = useSettingsData();
+  const { updateUser } = useAuth();  // ← global user updater
 
   const [form, setForm] = useState({
     name: "",
@@ -37,17 +39,28 @@ const ProfileTab = () => {
     setIsSubmitting(true);
     const success = await updateProfile(form);
     setIsSubmitting(false);
-    if (!success) return;
+    if (success) {
+      // Sync global user
+      updateUser({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        bio: form.bio,
+      });
+    }
   };
 
   const handleAvatarClick = () => {
     fileInputRef.current?.click();
   };
 
-  const handleFileChange = async (e) => {
+   const handleFileChange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    await handleAvatarUpload(file);
+    const newAvatarUrl = await handleAvatarUpload(file);
+    if (newAvatarUrl !== null) {
+      updateUser({ avatar: newAvatarUrl });
+    }
     e.target.value = "";
   };
 
@@ -58,7 +71,8 @@ const ProfileTab = () => {
   };
 
   const handleDeleteAvatar = async () => {
-    await handleAvatarDelete();
+    await handleAvatarDelete();   // returns null
+    updateUser({ avatar: null });
     setIsAvatarModalOpen(false);
   };
 
