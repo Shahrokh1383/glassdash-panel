@@ -40,4 +40,8 @@ export const authService = {
   handleSocialCallback(provider, code, state) {
     return api.get(`/auth/${provider}/callback`, { params: { code, state } });
   },
+
+  getUser() {
+    return api.get("/settings/profile");
+  }
 };

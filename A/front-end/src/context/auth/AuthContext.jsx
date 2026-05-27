@@ -24,6 +24,28 @@ export function AuthProvider({ children }) {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
+  // re-hydrate user if token exists but user state is null
+  useEffect(() => {
+    const token = localStorage.getItem("auth_token");
+    if (token && !user) {
+      setLoading(true);
+      authService
+        .getUser()
+        .then((res) => {
+          const userData = res.data.data; // ProfileController wraps in 'data'
+          localStorage.setItem("auth_user", JSON.stringify(userData));
+          setUser(userData);
+        })
+        .catch(() => {
+          // token invalid → force logout
+          localStorage.removeItem("auth_token");
+          localStorage.removeItem("auth_user");
+          setUser(null);
+          navigate("/login", { replace: true });
+        })
+        .finally(() => setLoading(false));
+    }
+  }, []) // dun once on mount
   // Helper to store token + user and redirect
   const handleAuthSuccess = useCallback(
     (token, userData) => {
