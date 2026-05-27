@@ -11,7 +11,15 @@ const DashboardContent = () => {
   const { loading, error } = useDashboard();
 
   // Only show this on the very first load (when there is no data at all)
-  if (loading) return <div className="text-center py-5">Loading…</div>;
+  if (loading) {
+    return (
+      <div className="text-center py-5">
+        <div className="spinner-border text-emerald" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
 
   if (error)
     return (

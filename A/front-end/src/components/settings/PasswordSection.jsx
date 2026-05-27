@@ -7,8 +7,19 @@ const PasswordSection = ({ onSubmit, submitting }) => {
     new_password_confirmation: '',
   });
 
+  // Track visibility per field
+  const [showPassword, setShowPassword] = useState({
+    current: false,
+    new: false,
+    confirm: false,
+  });
+
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.id]: e.target.value }));
+
+  const toggleVisibility = (field) => {
+    setShowPassword((prev) => ({ ...prev, [field]: !prev[field] }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -30,7 +41,7 @@ const PasswordSection = ({ onSubmit, submitting }) => {
           <label htmlFor="current_password">Current Password</label>
           <div className="password-input-wrapper">
             <input
-              type="password"
+              type={showPassword.current ? 'text' : 'password'}
               className="form-control-glass"
               id="current_password"
               placeholder="Enter current password"
@@ -38,8 +49,12 @@ const PasswordSection = ({ onSubmit, submitting }) => {
               onChange={handleChange}
               required
             />
-            <button type="button" className="password-toggle">
-              <i className="fa-solid fa-eye" />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => toggleVisibility('current')}
+            >
+              <i className={`fa-solid ${showPassword.current ? 'fa-eye-slash' : 'fa-eye'}`} />
             </button>
           </div>
         </div>
@@ -49,7 +64,7 @@ const PasswordSection = ({ onSubmit, submitting }) => {
               <label htmlFor="new_password">New Password</label>
               <div className="password-input-wrapper">
                 <input
-                  type="password"
+                  type={showPassword.new ? 'text' : 'password'}
                   className="form-control-glass"
                   id="new_password"
                   placeholder="Enter new password"
@@ -57,8 +72,12 @@ const PasswordSection = ({ onSubmit, submitting }) => {
                   onChange={handleChange}
                   required
                 />
-                <button type="button" className="password-toggle">
-                  <i className="fa-solid fa-eye" />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => toggleVisibility('new')}
+                >
+                  <i className={`fa-solid ${showPassword.new ? 'fa-eye-slash' : 'fa-eye'}`} />
                 </button>
               </div>
             </div>
@@ -68,7 +87,7 @@ const PasswordSection = ({ onSubmit, submitting }) => {
               <label htmlFor="new_password_confirmation">Confirm New Password</label>
               <div className="password-input-wrapper">
                 <input
-                  type="password"
+                  type={showPassword.confirm ? 'text' : 'password'}
                   className="form-control-glass"
                   id="new_password_confirmation"
                   placeholder="Confirm new password"
@@ -76,8 +95,12 @@ const PasswordSection = ({ onSubmit, submitting }) => {
                   onChange={handleChange}
                   required
                 />
-                <button type="button" className="password-toggle">
-                  <i className="fa-solid fa-eye" />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => toggleVisibility('confirm')}
+                >
+                  <i className={`fa-solid ${showPassword.confirm ? 'fa-eye-slash' : 'fa-eye'}`} />
                 </button>
               </div>
             </div>

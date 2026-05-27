@@ -10,8 +10,14 @@ import AnalyticsCountriesList from "../../components/analytics/AnalyticsCountrie
 const AnalyticsContent = () => {
   const { data, loading, isRefetching, error } = useAnalytics();
 
-  if (loading && !data) {
-    return <div className="text-center py-5">Loading analytics…</div>;
+  if (loading) {
+    return (
+      <div className="text-center py-5">
+        <div className="spinner-border text-emerald" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
   }
 
   if (error && !data) {

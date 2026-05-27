@@ -1,16 +1,20 @@
 import { useState } from 'react';
+import Modal from '../shared/ui/Modal';
 
 const SessionsSection = ({ tokens, onRevoke }) => {
   const [revokingId, setRevokingId] = useState(null);
+  const [modalTokenId, setModalTokenId] = useState(null); // ID for modal confirmation
 
-  const handleRevoke = async (id) => {
-    if (!window.confirm('Are you sure you want to revoke this session?')) return;
-    setRevokingId(id);
-    await onRevoke(id);
+  const openRevokeModal = (id) => setModalTokenId(id);
+  const closeRevokeModal = () => setModalTokenId(null);
+
+  const handleConfirmRevoke = async () => {
+    if (!modalTokenId) return;
+    setRevokingId(modalTokenId);
+    await onRevoke(modalTokenId);
     setRevokingId(null);
+    closeRevokeModal();
   };
-
-  const currentSession = tokens.find((t) => t.is_current);
 
   return (
     <div className="settings-section">
@@ -40,7 +44,7 @@ const SessionsSection = ({ tokens, onRevoke }) => {
                 ) : (
                   <button
                     className="btn-revoke"
-                    onClick={() => handleRevoke(token.id)}
+                    onClick={() => openRevokeModal(token.id)}
                     disabled={revokingId === token.id}
                   >
                     {revokingId === token.id ? 'Revoking...' : 'Revoke'}
@@ -51,6 +55,29 @@ const SessionsSection = ({ tokens, onRevoke }) => {
           })}
         </div>
       )}
+
+      {/* Revoke Confirmation Modal */}
+      <Modal
+        isOpen={modalTokenId !== null}
+        onClose={closeRevokeModal}
+        title="Revoke Session"
+        footer={
+          <>
+            <button className="btn-glass" onClick={closeRevokeModal}>
+              Cancel
+            </button>
+            <button
+              className="btn-glass btn-danger"
+              onClick={handleConfirmRevoke}
+              disabled={!!revokingId}
+            >
+              {revokingId ? 'Revoking...' : 'Revoke'}
+            </button>
+          </>
+        }
+      >
+        <p>Are you sure you want to revoke this session? The user will be logged out from that device.</p>
+      </Modal>
     </div>
   );
 };

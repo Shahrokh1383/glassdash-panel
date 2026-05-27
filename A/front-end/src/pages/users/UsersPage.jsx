@@ -87,6 +87,17 @@ const UsersPage = () => {
     }
   }, [userToDelete, deleteUser, closeDeleteModal]);
 
+  // Show a loading spinner while the initial data is being fetched
+  if (loading) {
+    return (
+      <div className="text-center py-5">
+        <div className="spinner-border text-emerald" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <UserStatsCards
