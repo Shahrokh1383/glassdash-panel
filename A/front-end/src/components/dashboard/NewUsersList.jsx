@@ -30,8 +30,9 @@ const NewUsersList = () => {
           {users.map((u, idx) => (
             <div key={u.id} className="new-user-item">
               <Avatar
-                name={u.name}
-                colorClass={avatarColors[idx % avatarColors.length]}
+                  name={u.name}
+                  src={u.avatar}
+                  colorClass={avatarColors[idx % avatarColors.length]}
               />
               <div className="user-details">
                 <span className="user-name">{u.name}</span>

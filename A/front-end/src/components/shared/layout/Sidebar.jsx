@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../../hooks/auth/useAuth";
+import Avatar from "../ui/Avatar";
 
 // Helper: extract initials from user object
 // Tries firstName+lastName, then splits name by space, finally fallback to first two chars
@@ -90,7 +91,11 @@ const Sidebar = ({ isOpen, onClose }) => {
         <div className="sidebar-footer">
           {user ? (
             <div className="user-profile">
-              <div className="user-avatar">{getUserInitials(user)}</div>
+              <Avatar
+                name={user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : (user.name || user.firstName || user.lastName || "Unknown")}
+                src={user.avatar}
+                colorClass="emerald"
+              />
               <div className="user-info">
                 <span className="user-name">
                   {user.firstName && user.lastName

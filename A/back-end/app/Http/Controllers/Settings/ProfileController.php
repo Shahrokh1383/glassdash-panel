@@ -57,4 +57,15 @@ class ProfileController extends Controller
             'avatar_url' => asset('storage/' . $path),
         ]);
     }
+
+    public function deleteAvatar(): JsonResponse
+    {
+        $user = auth()->user();
+        if ($user->avatar) {
+            Storage::disk('public')->delete($user->avatar);
+            $user->avatar = null;
+            $user->save();
+        }
+        return response()->json(['message' => 'Avatar removed.']);
+    }
 }

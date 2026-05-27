@@ -11,6 +11,7 @@ export const settingsService = {
       headers: { "Content-Type": "multipart/form-data" },
     });
   },
+  deleteAvatar: () => api.delete("/settings/avatar"),
 
   // Security
   changePassword: (data) => api.post("/settings/change-password", data),

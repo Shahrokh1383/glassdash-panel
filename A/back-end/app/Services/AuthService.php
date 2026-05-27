@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\ActivityLogType;
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Http\Resources\UserResource;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -64,7 +65,7 @@ class AuthService
             return [
                 'requires_2fa'  => true,
                 'token' => $pendingToken,
-                'user'          => $user,
+                'user'          => UserResource::formatUser($user),
             ];
         }
 
@@ -84,7 +85,7 @@ class AuthService
 
         return [
             'requires_2fa' => false,
-            'user' => $user,
+            'user' => UserResource::formatUser($user),
             'token' => $token,
         ];
     }
@@ -123,7 +124,10 @@ class AuthService
             "User \"{$user->name}\" logged in with 2FA."
         );
 
-        return ['user' => $user, 'token' => $token];
+        return [
+            'user' => UserResource::formatUser($user),
+            'token' => $token
+        ];
     }
     public function logout(User $user): void
     {
@@ -219,6 +223,9 @@ class AuthService
             "User \"{$user->name}\" logged in via {$provider}."
         );
 
-        return ['user' => $user, 'token' => $token];
+        return [
+            'user' => UserResource::formatUser($user),
+            'token' => $token
+        ];
     }
 }

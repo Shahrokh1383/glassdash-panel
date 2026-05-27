@@ -84,7 +84,7 @@ class DashboardService
                          'description' => $log->description,
                          'user' => $log->user ? [
                              'name' => $log->user->name,
-                             'avatar' => $log->user->avatar,
+                             'avatar' => $log->user->avatar ? asset('storage/' . $log->user->avatar) : null,
                          ] : null,
                          'created_at' => $log->created_at->toISOString(),
                      ])
@@ -101,6 +101,7 @@ class DashboardService
                 'id'         => $order->id,
                 'user'       => $order->user?->name ?? 'N/A',
                 'user_email' => $order->user?->email,
+                'user_avatar'=> $order->user?->avatar ? asset('storage/' . $order->user->avatar) : null,
                 'product'    => $order->product?->name ?? 'N/A',
                 'amount'     => (float) $order->amount,
                 'status'     => $order->status,
@@ -112,10 +113,18 @@ class DashboardService
     private function getNewUsers(): array
     {
         return User::select('id', 'name', 'email', 'avatar', 'created_at', 'last_active_at')
-                   ->latest()
-                   ->take(4)
-                   ->get()
-                   ->each(fn ($u) => $u->append('status'))
-                   ->toArray();
+                ->latest()
+                ->take(4)
+                ->get()
+                ->map(fn ($u) => [
+                    'id'          => $u->id,
+                    'name'        => $u->name,
+                    'email'       => $u->email,
+                    'avatar'      => $u->avatar ? asset('storage/' . $u->avatar) : null,
+                    'status'      => $u->status,
+                    'created_at'  => $u->created_at->toISOString(),
+                    'last_active_at' => $u->last_active_at?->toISOString(),
+                ])
+                ->toArray();
     }
 }

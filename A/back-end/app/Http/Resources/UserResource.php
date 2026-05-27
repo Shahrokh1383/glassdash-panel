@@ -17,7 +17,7 @@ class UserResource
             'email'            => $user->email,
             'phone'            => $user->phone,
             'bio'              => $user->bio,
-            'avatar'           => $user->avatar,
+            'avatar' => $user->avatar ? asset('storage/' . $user->avatar) : null,
             'role'             => $user->role instanceof \App\Enums\UserRole
                                     ? $user->role->value
                                     : $user->role,

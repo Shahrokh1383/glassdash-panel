@@ -1,6 +1,7 @@
 import React from "react";
 import StatusBadge from "../shared/ui/StatusBadge";
 import TableCard from "../shared/cards/TableCard";
+import Avatar from "../shared/ui/Avatar";                 // <--- ADD THIS IMPORT
 import { useAuth } from "../../hooks/auth/useAuth";
 
 const getAvatarColor = (role) => {
@@ -11,16 +12,6 @@ const getAvatarColor = (role) => {
     User: "slate",
   };
   return map[role] || "slate";
-};
-
-const getInitials = (name) => {
-  if (!name) return "??";
-  return name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2);
 };
 
 const UsersTable = ({
@@ -133,9 +124,11 @@ const UsersTable = ({
                 <tr key={u.id}>
                   <td>
                     <div className="user-cell">
-                      <div className={`user-cell-avatar avatar-${getAvatarColor(u.role)}`}>
-                        {getInitials(u.name)}
-                      </div>
+                      <Avatar
+                        name={u.name}
+                        src={u.avatar}
+                        colorClass={getAvatarColor(u.role)}
+                      />
                       <div className="user-cell-info">
                         <span className="user-cell-name">{u.name}</span>
                         <span className="user-cell-email">{u.email}</span>

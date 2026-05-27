@@ -46,6 +46,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/countries', [AnalyticsController::class, 'countries']);
     });
 
+    // Users
     Route::prefix('users')->group(function () {
         Route::get('/', [UserController::class, 'index'])->middleware('can:view-users');
         Route::post('/', [UserController::class, 'store'])->middleware('can:create-users');
@@ -62,6 +63,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/profile', [ProfileController::class, 'profile']);
         Route::put('/profile', [ProfileController::class, 'update']);
         Route::post('/avatar', [ProfileController::class, 'uploadAvatar']);
+        Route::delete('/avatar', [ProfileController::class, 'deleteAvatar']);
     
         // Security
         Route::post('/change-password', [SecurityController::class, 'changePassword']);

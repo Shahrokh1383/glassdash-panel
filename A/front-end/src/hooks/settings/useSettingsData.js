@@ -64,6 +64,17 @@ export function useSettingsData() {
     [fetchProfile, showToast]
   );
 
+  const handleAvatarDelete = useCallback(async () => {
+    try {
+      await settingsService.deleteAvatar();
+      setProfile(prev => ({ ...prev, avatar: null }));
+      showToast("success", "Deleted", "Avatar removed.");
+    } catch (err) {
+      const msg = err.response?.data?.message || "Failed to delete avatar.";
+      showToast("error", "Error", msg);
+    }
+  }, [showToast]);
+
   const handleAvatarUpload = useCallback(
     async (file) => {
       try {

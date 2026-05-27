@@ -19,6 +19,7 @@ const RecentActivity = () => {
             <div key={idx} className="activity-item">
               <Avatar
                 name={activity.user?.name || "System"}
+                src={activity.user?.avatar}
                 colorClass={avatarColors[idx % avatarColors.length]}
               />
               <div className="activity-content">

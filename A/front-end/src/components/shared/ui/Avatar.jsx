@@ -1,6 +1,6 @@
 import React from "react";
 
-const Avatar = ({ name, colorClass = "emerald" }) => {
+const Avatar = ({ name, src, colorClass = "emerald" }) => {
   const initials = name
     ? name
         .split(" ")
@@ -11,8 +11,27 @@ const Avatar = ({ name, colorClass = "emerald" }) => {
     : "??";
 
   return (
-    <div className={`user-avatar ${colorClass}`}>
-      <span>{initials}</span>
+    <div
+      className={`user-avatar ${colorClass}`}
+      style={{ position: "relative", overflow: "hidden" }}
+    >
+      {src ? (
+        <img
+          src={src}
+          alt={name || "Avatar"}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            borderRadius: "inherit",
+          }}
+        />
+      ) : (
+        <span>{initials}</span>
+      )}
     </div>
   );
 };

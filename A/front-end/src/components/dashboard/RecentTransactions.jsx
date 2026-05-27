@@ -67,6 +67,7 @@ const RecentTransactions = () => {
                   <div className="customer-cell">
                     <Avatar
                       name={txn.user}
+                      src={txn.user_avatar}
                       colorClass={avatarColors[index % avatarColors.length]}
                     />
                     <div>
