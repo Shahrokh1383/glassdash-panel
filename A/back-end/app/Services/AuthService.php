@@ -62,8 +62,8 @@ class AuthService
             )->plainTextToken;
 
             return [
-                'required_2fa'  => true,
-                'pending_token' => $pendingToken,
+                'requires_2fa'  => true,
+                'token' => $pendingToken,
                 'user'          => $user,
             ];
         }
