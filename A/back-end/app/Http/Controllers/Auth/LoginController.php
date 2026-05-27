@@ -22,9 +22,12 @@ class LoginController extends Controller
             );
 
             return response()->json([
-                'message' => 'Login successful.',
-                'user' => $result['user'],
-                'token' => $result['token'],
+                'message'      => $result['requires_2fa']
+                    ? 'Two-factor authentication required.'
+                    : 'Login successful.',
+                'user'         => $result['user'],
+                'token'        => $result['token'] ?? null,
+                'requires_2fa' => $result['requires_2fa'] ?? false,
             ]);
         } catch (AuthenticationException $e) {
             return response()->json(['message' => $e->getMessage()], 403);

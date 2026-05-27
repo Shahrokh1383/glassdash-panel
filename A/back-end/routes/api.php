@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\{
     RegisterController,
     LoginController,
+    VerifyTwoFactorController,
     ForgotPasswordController,
     ResetPasswordController,
     SocialAuthController,
@@ -19,6 +20,8 @@ use App\Http\Controllers\Settings\TokenController;
 // Public auth routes
 Route::post('/auth/register', RegisterController::class);
 Route::post('/auth/login', LoginController::class);
+Route::post('/auth/verify-2fa', VerifyTwoFactorController::class)
+    ->middleware(['auth:sanctum', 'abilities:2fa-pending']);
 Route::post('/auth/forgot-password', ForgotPasswordController::class);
 Route::post('/auth/reset-password', ResetPasswordController::class);
 Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect']);

@@ -1,3 +1,4 @@
+// src/context/auth/AuthContext.jsx
 import { createContext, useState, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { authService } from "../../services/auth/authService";
@@ -7,29 +8,28 @@ import { isAdminRole } from "../../utils/roles";
 export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("auth_user");
-    return saved ? JSON.parse(saved) : null;
-  });
+  // Safe JSON parse to prevent crash on corrupted data
+  const getStoredUser = () => {
+    try {
+      const saved = localStorage.getItem("auth_user");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      localStorage.removeItem("auth_user"); // remove corrupted data
+      return null;
+    }
+  };
+
+  const [user, setUser] = useState(getStoredUser);
   const [loading, setLoading] = useState(false);
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const token = localStorage.getItem("auth_token");
-    if (token && !user) {
-      // In production, fetch user profile from GET /api/user here
-      // For now, user data is restored from localStorage
-    }
-  }, [user]);
-
   // Helper to store token + user and redirect
   const handleAuthSuccess = useCallback(
-    (data) => {
-      const { token, user } = data;
+    (token, userData) => {
       localStorage.setItem("auth_token", token);
-      localStorage.setItem("auth_user", JSON.stringify(user));
-      setUser(user);
+      localStorage.setItem("auth_user", JSON.stringify(userData));
+      setUser(userData);
       navigate("/dashboard", { replace: true });
     },
     [navigate]
@@ -40,15 +40,7 @@ export function AuthProvider({ children }) {
       setLoading(true);
       try {
         const res = await authService.login({ email, password, remember });
-        const { user: responseUser } = res.data;
-
-        if (!isAdminRole(responseUser.role)) {
-          showToast("error", "Access Denied", "Regular users cannot login.");
-          return;
-        }
-
-        handleAuthSuccess(res.data);
-        showToast("success", "Success", "Welcome back!");
+        return res.data; // return full response for 2FA handling
       } catch (err) {
         const msg = err.response?.data?.message || "Login failed.";
         showToast("error", "Error", msg);
@@ -56,6 +48,14 @@ export function AuthProvider({ children }) {
       } finally {
         setLoading(false);
       }
+    },
+    [showToast]
+  );
+
+  const finalizeLogin = useCallback(
+    (token, userData) => {
+      handleAuthSuccess(token, userData);
+      showToast("success", "Success", "Welcome back!");
     },
     [handleAuthSuccess, showToast]
   );
@@ -82,7 +82,6 @@ export function AuthProvider({ children }) {
         const { user: newUser } = res.data;
 
         if (newUser.role === "User") {
-          // User role: do NOT store token, ask to wait for approval
           showToast(
             "success",
             "Registration Successful",
@@ -92,8 +91,7 @@ export function AuthProvider({ children }) {
           return;
         }
 
-        // Only for admin roles (should not happen in current backend, but future-proof)
-        handleAuthSuccess(res.data);
+        handleAuthSuccess(res.data.token, res.data.user);
         showToast("success", "Success", "Registration successful!");
       } catch (err) {
         const msg = err.response?.data?.message || "Registration failed.";
@@ -114,16 +112,12 @@ export function AuthProvider({ children }) {
         const { user: socialUser } = res.data;
 
         if (!isAdminRole(socialUser.role)) {
-          showToast(
-            "error",
-            "Access Denied",
-            "Social login is restricted to admin roles only."
-          );
+          showToast("error", "Access Denied", "Social login is restricted to admin roles only.");
           navigate("/login", { replace: true });
           return;
         }
 
-        handleAuthSuccess(res.data);
+        handleAuthSuccess(res.data.token, res.data.user);
         showToast("success", "Success", `Logged in via ${provider}`);
       } catch (err) {
         const msg = err.response?.data?.message || "Social login failed.";
@@ -141,11 +135,7 @@ export function AuthProvider({ children }) {
       setLoading(true);
       try {
         const res = await authService.forgotPassword({ email });
-        showToast(
-          "success",
-          "Email Sent",
-          res.data.message || "Check your inbox."
-        );
+        showToast("success", "Email Sent", res.data.message || "Check your inbox.");
         return res.data;
       } catch (err) {
         const msg = err.response?.data?.message || "Request failed.";
@@ -163,11 +153,7 @@ export function AuthProvider({ children }) {
       setLoading(true);
       try {
         await authService.resetPassword(data);
-        showToast(
-          "success",
-          "Success",
-          "Password reset successfully. Please login."
-        );
+        showToast("success", "Success", "Password reset successfully. Please login.");
         navigate("/login");
       } catch (err) {
         const msg = err.response?.data?.message || "Reset failed.";
@@ -186,6 +172,7 @@ export function AuthProvider({ children }) {
         user,
         loading,
         login,
+        finalizeLogin,
         register,
         forgotPassword,
         resetPassword,

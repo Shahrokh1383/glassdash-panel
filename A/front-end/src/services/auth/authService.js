@@ -9,6 +9,18 @@ export const authService = {
     return api.post("/auth/login", data);
   },
 
+  verify2FA(pendingToken, code, remember = false) {
+    return api.post(
+      "/auth/verify-2fa",
+      { code, remember },
+      {
+        headers: {
+          Authorization: `Bearer ${pendingToken}`,
+        },
+      }
+    );
+  },
+
   forgotPassword(data) {
     return api.post("/auth/forgot-password", data);
   },

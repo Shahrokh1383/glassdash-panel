@@ -12,7 +12,10 @@ use Illuminate\Support\Str;
 
 class AuthService
 {
-    public function __construct(private ActivityLogService $activityLogService) {}
+    public function __construct(
+        private ActivityLogService $activityLogService,
+        private TwoFactorService $twoFactorService
+    ) {}
 
     public function register(array $data): array
     {
@@ -50,6 +53,22 @@ class AuthService
 
         $user->update(['last_active_at' => now()]);
 
+        // If 2FA is enabled → pending token
+        if ($user->two_factor_confirmed_at) {
+            $pendingToken = $user->createToken(
+                '2fa_pending',
+                ['2fa-pending'],
+                now()->addMinutes(5) // short-lived
+            )->plainTextToken;
+
+            return [
+                'required_2fa'  => true,
+                'pending_token' => $pendingToken,
+                'user'          => $user,
+            ];
+        }
+
+        // No 2FA → final token directly
         $token = $user->createToken(
             'auth_token',
             ['*'],
@@ -63,9 +82,49 @@ class AuthService
             "User \"{$user->name}\" logged in."
         );
 
-        return ['user' => $user, 'token' => $token];
+        return [
+            'requires_2fa' => false,
+            'user' => $user,
+            'token' => $token,
+        ];
     }
 
+    public function verifyTwoFactor(User $user, string $code, bool $remember = false): array
+    {
+        $twoFactorService = app(TwoFactorService::class);
+
+        // Try TOTP first, then recovery code
+        $isValid = $this->twoFactorService->verify($user->two_factor_secret, $code);
+
+        if (! $isValid) {
+            $isValid = $this->twoFactorService->verifyRecoveryCode($user, $code);
+        }
+
+        if (! $isValid) {
+            throw new AuthenticationException('Invalid two-factor authentication code.');
+        }
+
+        // Revoke the pending token (the one used for this request)
+        $user->currentAccessToken()->delete();
+
+        // Issue the final token with full access
+        $token = $user->createToken(
+            'auth_token',
+            ['*'],
+            $remember ? now()->addDays(30) : null
+        )->plainTextToken;
+
+        // Update last active (already updated in first step, but we can update again)
+        $user->update(['last_active_at' => now()]);
+        // Log successful login now (if not already logged)
+        $this->activityLogService->logAuth(
+            $user,
+            ActivityLogType::USER_LOGGED_IN,
+            "User \"{$user->name}\" logged in with 2FA."
+        );
+
+        return ['user' => $user, 'token' => $token];
+    }
     public function logout(User $user): void
     {
         $user->currentAccessToken()->delete();
