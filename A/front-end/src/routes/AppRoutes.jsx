@@ -4,15 +4,13 @@ import GeneralLayout from "../components/shared/layout/GeneralLayout";
 import DashboardPage from "../pages/dashboard/DashboardPage";
 import AnalyticsPage from "../pages/analytics/AnalyticsPage";
 import UsersPage from "../pages/users/UsersPage";
+import SettingsPage from "../pages/settings/SettingsPage";
 import LoginPage from "../pages/auth/LoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 import SocialCallbackPage from "../pages/auth/SocialCallbackPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
-
-// Placeholder components for routes not yet fully built
-const SettingsPage = () => <div>Settings (coming soon)</div>;
 
 export default function AppRoutes() {
   return (

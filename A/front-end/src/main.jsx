@@ -9,6 +9,7 @@ import "./css/auth.css";  // auth-specific styles
 import "./css/dashboard.css"; // dashboard-specific style
 import "./css/analytics.css"; // analytics-specific style
 import "./css/users.css"; // users-specific style
+import "./css/settings.css"; // settings-specific style
 import "./css/modal.css"; // modal-specific style
 
 ReactDOM.createRoot(document.getElementById("root")).render(
