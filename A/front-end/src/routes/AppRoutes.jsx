@@ -10,6 +10,7 @@ import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 import SocialCallbackPage from "../pages/auth/SocialCallbackPage";
+import TermsPage from "../pages/terms/TermsPage";
 import ProtectedRoute from "../components/auth/ProtectedRoute";
 
 export default function AppRoutes() {
@@ -24,6 +25,7 @@ export default function AppRoutes() {
         path="/auth/:provider/callback"
         element={<SocialCallbackPage />}
       />
+      <Route path="/terms" element={<TermsPage />} />
 
       {/* Protected routes – GeneralLayout wraps all admin pages */}
       <Route

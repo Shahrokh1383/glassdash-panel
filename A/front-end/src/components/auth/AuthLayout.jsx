@@ -24,7 +24,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
       </div>
 
       <footer className="auth-page-footer">
-        <p>Copyright © 2026 Your Company. Designed by <a href="#">Shahrokh1383</a></p>
+        <p>Copyright © 2026 Your Company. Designed by <a href="https://github.com/Shahrokh1383">Shahrokh1383</a></p>
       </footer>
     </div>
   );

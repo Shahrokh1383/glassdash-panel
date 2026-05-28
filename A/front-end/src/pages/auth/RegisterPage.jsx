@@ -109,7 +109,7 @@ export default function RegisterPage() {
             />
             <span className="checkmark"></span>
             <span className="checkbox-label">
-              I agree to the <a href="/terms" className="auth-link">Terms & Conditions</a>
+              I agree to the <Link to="/terms" className="auth-link">Terms & Conditions</Link>
             </span>
           </label>
         </div>
