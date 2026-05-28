@@ -1,5 +1,3 @@
----
-
 # Security Module Documentation
 
 ## 1. Overview
